@@ -7,7 +7,10 @@
       name="claude:search"
       content="Situs event organizer Vice JKT. Judul 3D yang hurufnya bubar saat di-scroll, poster event terdekat dengan RSVP WhatsApp, carousel past event, about, FAQ, dan kontak. Tampilan gelap bergaya liquid glass."
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,7 +26,11 @@
         --glow2: #c4b5fd;
         --serif: "Bodoni Moda", "Didot", Georgia, serif;
         --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-        --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+        --glass: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.14),
+          rgba(255, 255, 255, 0.04)
+        );
         --rim: rgba(255, 255, 255, 0.16);
         color-scheme: dark;
         box-sizing: border-box;
@@ -52,13 +59,22 @@
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        background: radial-gradient(
+        background:
+          radial-gradient(
             520px 420px at 12% 8%,
             rgba(139, 92, 246, 0.42),
             transparent 70%
           ),
-          radial-gradient(560px 460px at 92% 38%, rgba(99, 102, 241, 0.3), transparent 70%),
-          radial-gradient(520px 420px at 25% 92%, rgba(192, 132, 252, 0.26), transparent 70%);
+          radial-gradient(
+            560px 460px at 92% 38%,
+            rgba(99, 102, 241, 0.3),
+            transparent 70%
+          ),
+          radial-gradient(
+            520px 420px at 25% 92%,
+            rgba(192, 132, 252, 0.26),
+            transparent 70%
+          );
       }
       a {
         color: inherit;
@@ -89,7 +105,9 @@
         -webkit-backdrop-filter: blur(22px) saturate(180%);
         backdrop-filter: blur(22px) saturate(180%);
       }
-      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      @supports not (
+        (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+      ) {
         .glass,
         form,
         details,
@@ -146,7 +164,12 @@
         margin-top: 12px;
         padding: 0 8px 0 24px;
         border-radius: 999px;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05)),
+        background:
+          linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.05)
+          ),
           rgba(14, 11, 22, 0.55);
         border-color: var(--rim);
         box-shadow:
@@ -226,7 +249,12 @@
         top: 52%;
         height: 1px;
         transform: rotate(-8deg);
-        background: linear-gradient(90deg, transparent, var(--glow2), transparent);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--glow2),
+          transparent
+        );
         box-shadow: 0 0 22px 3px var(--glow);
         animation: cut 1.4s ease-out both;
       }
@@ -564,8 +592,19 @@
         text-align: left;
         transform-style: preserve-3d;
         transition: transform 0.25s ease-out;
-        background: linear-gradient(-8deg, transparent 49.6%, #c4b5fd 50%, transparent 50.4%),
-          radial-gradient(circle at 80% 15%, rgba(139, 92, 246, 0.6), transparent 60%), #100b1c;
+        background:
+          linear-gradient(
+            -8deg,
+            transparent 49.6%,
+            #c4b5fd 50%,
+            transparent 50.4%
+          ),
+          radial-gradient(
+            circle at 80% 15%,
+            rgba(139, 92, 246, 0.6),
+            transparent 60%
+          ),
+          #100b1c;
       }
       .poster strong {
         font: 700 72px/0.9 var(--serif);
@@ -625,7 +664,12 @@
         color: var(--ink);
         border: 1px solid var(--rim);
         border-radius: 30px;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
+        background:
+          linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.03)
+          ),
           rgba(16, 12, 26, 0.92);
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.35),
@@ -852,9 +896,9 @@
         <img class="logo mark" alt="" />
         <h1 id="word" aria-label="Vice JKT">
           <span aria-hidden="true">V</span><span aria-hidden="true">I</span
-          ><span aria-hidden="true">C</span><span aria-hidden="true">E</span><i></i
-          ><span aria-hidden="true">J</span><span aria-hidden="true">K</span
-          ><span aria-hidden="true">T</span>
+          ><span aria-hidden="true">C</span><span aria-hidden="true">E</span
+          ><i></i><span aria-hidden="true">J</span
+          ><span aria-hidden="true">K</span><span aria-hidden="true">T</span>
         </h1>
         <p class="lede" id="lede">
           Event organizer dari Jakarta. Kami bikin malam yang layak diingat.
@@ -866,10 +910,19 @@
     <section id="event">
       <div class="wrap rv">
         <h2>Event terdekat</h2>
-        <p class="sub">Pencet posternya buat lihat lineup, lokasi, dan rules.</p>
+        <p class="sub">
+          Pencet posternya buat lihat lineup, lokasi, dan rules.
+        </p>
         <div class="up">
-          <button class="poster" id="poster" aria-label="Lihat detail Sharp Night">
-            <img data-poster="sharp" alt="Poster Sharp Night, 6 Februari 2027 di Fyne Jakarta" />
+          <button
+            class="poster"
+            id="poster"
+            aria-label="Lihat detail Sharp Night"
+          >
+            <img
+              data-poster="sharp"
+              alt="Poster Sharp Night, 6 Februari 2027 di Fyne Jakarta"
+            />
           </button>
           <div>
             <div class="count" aria-label="Hitung mundur">
@@ -892,12 +945,16 @@
     <section id="past">
       <div class="wrap rv">
         <h2>Past event</h2>
-        <p class="sub">Geser kartunya, pencet buat lihat lineup dan foto malam itu.</p>
+        <p class="sub">
+          Geser kartunya, pencet buat lihat lineup dan foto malam itu.
+        </p>
       </div>
       <div class="track" id="track"></div>
       <div class="arrows">
         <button class="btn" data-go="-1" aria-label="Sebelumnya">&#8249;</button
-        ><button class="btn" data-go="1" aria-label="Berikutnya">&#8250;</button>
+        ><button class="btn" data-go="1" aria-label="Berikutnya">
+          &#8250;
+        </button>
       </div>
     </section>
 
@@ -906,9 +963,9 @@
       <div class="wrap rv">
         <h2>About Vice JKT</h2>
         <p class="about">
-          Vice JKT adalah event organizer di Jakarta yang bikin party dengan tema yang jelas di tiap
-          edisinya. Kami urus konsep, lineup, venue, sampai dokumentasi, supaya kamu tinggal datang
-          dan nikmatin malamnya.
+          Vice JKT adalah event organizer di Jakarta yang bikin party dengan
+          tema yang jelas di tiap edisinya. Kami urus konsep, lineup, venue,
+          sampai dokumentasi, supaya kamu tinggal datang dan nikmatin malamnya.
         </p>
       </div>
     </section>
@@ -920,13 +977,15 @@
         <details>
           <summary>Gimana cara RSVP atau beli tiket?</summary>
           <p>
-            Pencet RSVP di event terdekat, isi form, lalu kirim lewat WhatsApp. Panitia akan balas
-            dengan info pembayaran dan konfirmasi.
+            Pencet RSVP di event terdekat, isi form, lalu kirim lewat WhatsApp.
+            Panitia akan balas dengan info pembayaran dan konfirmasi.
           </p>
         </details>
         <details>
           <summary>Ada batas usia?</summary>
-          <p>Minimal 18 tahun. Bawa KTP atau identitas lain yang masih berlaku.</p>
+          <p>
+            Minimal 18 tahun. Bawa KTP atau identitas lain yang masih berlaku.
+          </p>
         </details>
         <details>
           <summary>Dress code dan rules sama di semua event?</summary>
@@ -938,7 +997,10 @@
         </details>
         <details>
           <summary>Bisa reservasi meja?</summary>
-          <p>Bisa. Hubungi kami lewat WhatsApp untuk info meja dan minimum charge.</p>
+          <p>
+            Bisa. Hubungi kami lewat WhatsApp untuk info meja dan minimum
+            charge.
+          </p>
         </details>
       </div>
     </section>
@@ -946,14 +1008,25 @@
     <!-- ========== KONTAK & COPYRIGHT ========== -->
     <footer id="kontak">
       <div class="wrap">
-        <div><a class="brand" href="#top">Vice JKT</a><br />Event organizer, Jakarta</div>
+        <div>
+          <a class="brand" href="#top">Vice JKT</a><br />Event organizer,
+          Jakarta
+        </div>
         <div>
           WhatsApp:
-          <a href="https://wa.me/6287786905013" target="_blank" rel="noopener">+62 877-8690-5013</a
+          <a href="https://wa.me/6287786905013" target="_blank" rel="noopener"
+            >+62 877-8690-5013</a
           ><br />Instagram:
-          <a href="https://www.instagram.com/vicejkt/" target="_blank" rel="noopener">@vicejkt</a>
+          <a
+            href="https://www.instagram.com/vicejkt/"
+            target="_blank"
+            rel="noopener"
+            >@vicejkt</a
+          >
         </div>
-        <div>&copy; <span id="yr">2026</span> Vice JKT. Semua hak dilindungi.</div>
+        <div>
+          &copy; <span id="yr">2026</span> Vice JKT. Semua hak dilindungi.
+        </div>
       </div>
     </footer>
 
@@ -963,7 +1036,12 @@
       <h2>Sharp Night</h2>
       <p class="sub">
         6 Februari 2027, Fyne Jakarta.
-        <a href="https://maps.google.com/?q=Fyne+Jakarta" target="_blank" rel="noopener">Maps</a>
+        <a
+          href="https://maps.google.com/?q=Fyne+Jakarta"
+          target="_blank"
+          rel="noopener"
+          >Maps</a
+        >
       </p>
 
       <!-- Pilihan tiket -->
@@ -985,8 +1063,8 @@
       <!-- Lineup -->
       <h3>DJ</h3>
       <div class="chips">
-        <span>Marshall</span><span>Aqeel</span><span>Hazel</span><span>Zan</span><span>Ska</span
-        ><span>Icey</span>
+        <span>Marshall</span><span>Aqeel</span><span>Hazel</span><span>Zan</span
+        ><span>Ska</span><span>Icey</span>
       </div>
       <h3>MC</h3>
       <div class="chips"><span>Akira</span></div>
@@ -995,7 +1073,10 @@
 
       <details>
         <summary>Dress code dan rules</summary>
-        <p>Formal attire (jas, blazer, kemeja, dress). Tanpa sandal dan celana pendek.</p>
+        <p>
+          Formal attire (jas, blazer, kemeja, dress). Tanpa sandal dan celana
+          pendek.
+        </p>
         <p>Minimal 18 tahun, bawa KTP.</p>
         <p>Tidak ada toleransi untuk pelecehan atau keributan.</p>
         <p>Lewat batas masuk, denda Rp 100.000 per tiket.</p>
@@ -1017,12 +1098,38 @@
               <option value="150000|Presale 1">Presale 1: Rp 150.000</option>
             </select></label
           >
-          <label>Jumlah tiket<input id="qty" type="number" min="1" max="10" value="1" /></label>
+          <label
+            >Jumlah tiket<input
+              id="qty"
+              type="number"
+              min="1"
+              max="10"
+              value="1"
+          /></label>
           <p class="total" id="total" aria-live="polite"></p>
-          <button class="btn solid" type="submit">Kirim pesanan ke panitia</button>
+          <div id="bayar" hidden>
+            <label
+              >Email (Gmail)<input id="email" type="email" autocomplete="email"
+            /></label>
+            <p class="sub">
+              Scan QRIS ini, bayar sesuai total, lalu upload buktinya.
+            </p>
+            <img
+              src="qris.png"
+              alt="QRIS Vice JKT"
+              style="width: 100%; max-width: 260px; border-radius: 16px"
+            />
+            <label
+              >Bukti bayar<input id="bukti" type="file" accept="image/*"
+            /></label>
+          </div>
+          <p id="status" role="status"></p>
+          <button class="btn solid" type="submit">
+            Kirim pesanan ke panitia
+          </button>
           <p class="sub" style="margin: 0; font-size: 14px">
-            Panitia akan membalas dengan nomor rekening. Setelah transfer, kirim bukti bayar, lalu
-            kamu dapat konfirmasi tiket.
+            Panitia akan membalas dengan nomor rekening. Setelah transfer, kirim
+            bukti bayar, lalu kamu dapat konfirmasi tiket.
           </p>
         </form>
       </details>
@@ -1089,9 +1196,15 @@
       function tick() {
         var t = Math.max(0, target - Date.now());
         document.getElementById("d").textContent = pad(Math.floor(t / 864e5));
-        document.getElementById("h").textContent = pad(Math.floor((t % 864e5) / 36e5));
-        document.getElementById("m").textContent = pad(Math.floor((t % 36e5) / 6e4));
-        document.getElementById("s").textContent = pad(Math.floor((t % 6e4) / 1e3));
+        document.getElementById("h").textContent = pad(
+          Math.floor((t % 864e5) / 36e5),
+        );
+        document.getElementById("m").textContent = pad(
+          Math.floor((t % 36e5) / 6e4),
+        );
+        document.getElementById("s").textContent = pad(
+          Math.floor((t % 6e4) / 1e3),
+        );
       }
       tick();
       setInterval(tick, 1000);
@@ -1154,7 +1267,10 @@
       function loop() {
         var goal = Math.max(
           0,
-          Math.min(1, scrollY / Math.max(1, (intro.offsetHeight - innerHeight) * 0.85)),
+          Math.min(
+            1,
+            scrollY / Math.max(1, (intro.offsetHeight - innerHeight) * 0.85),
+          ),
         );
         if (!reduceMotion && Math.abs(goal - progress) > 0.0005) {
           progress += (goal - progress) * 0.12;
@@ -1191,13 +1307,21 @@
             x = (e.clientX - r.left) / r.width - 0.5,
             y = (e.clientY - r.top) / r.height - 0.5;
           el.style.transform =
-            "perspective(900px) rotateX(" + -y * k + "deg) rotateY(" + x * k + "deg)";
+            "perspective(900px) rotateX(" +
+            -y * k +
+            "deg) rotateY(" +
+            x * k +
+            "deg)";
         });
         area.addEventListener("pointerleave", function () {
           el.style.transform = "";
         });
       }
-      tilt(document.getElementById("stage"), document.getElementById("word"), 16);
+      tilt(
+        document.getElementById("stage"),
+        document.getElementById("word"),
+        16,
+      );
       var poster = document.getElementById("poster");
       tilt(poster, poster, 18);
       var io = new IntersectionObserver(
@@ -1256,7 +1380,8 @@
           waktu: "",
           genre: "",
           headliner: "",
-          drive: "https://drive.google.com/file/d/16BeES1WySZoffQMRLaj3CRn2wB7XgMbp/view?usp=sharing",
+          drive:
+            "https://drive.google.com/file/d/16BeES1WySZoffQMRLaj3CRn2wB7XgMbp/view?usp=sharing",
         },
         {
           poster: "love",
@@ -1304,7 +1429,11 @@
         c.className = "card";
         c.setAttribute("aria-label", "Detail " + ev.nama);
         c.innerHTML =
-          '<img draggable="false" alt="Poster ' + ev.nama + '" src="' + POSTERS[ev.poster] + '" />';
+          '<img draggable="false" alt="Poster ' +
+          ev.nama +
+          '" src="' +
+          POSTERS[ev.poster] +
+          '" />';
         c.onclick = function () {
           if (moved) return;
           document.getElementById("pbody").innerHTML =
@@ -1343,7 +1472,10 @@
       function flow() {
         var mid = track.scrollLeft + track.clientWidth / 2;
         [].forEach.call(cards, function (c) {
-          var d = Math.max(-1.6, Math.min(1.6, (c.offsetLeft + c.offsetWidth / 2 - mid) / 278));
+          var d = Math.max(
+            -1.6,
+            Math.min(1.6, (c.offsetLeft + c.offsetWidth / 2 - mid) / 278),
+          );
           if (!reduceMotion)
             c.style.transform =
               "perspective(900px) rotateY(" +
@@ -1390,7 +1522,10 @@
         if (startX === null) return;
         startX = null;
         if (moved) {
-          track.scrollTo({ left: Math.round(track.scrollLeft / 278) * 278, behavior: "smooth" });
+          track.scrollTo({
+            left: Math.round(track.scrollLeft / 278) * 278,
+            behavior: "smooth",
+          });
           setTimeout(function () {
             track.classList.remove("drag");
           }, 450);
@@ -1402,6 +1537,63 @@
       document.querySelectorAll("img.logo").forEach(function (i) {
         i.src = LOGO;
       });
+    </script>
+    <script>
+      /* ---------- RSVP OTOMATIS ---------- */
+      var SCRIPT_URL = ""; // tempel URL web app Apps Script (.../exec) di sini
+      if (SCRIPT_URL) {
+        var form = document.getElementById("order"),
+          info = document.getElementById("status");
+        var tombol = form.querySelector('button[type="submit"]');
+        document.getElementById("bayar").hidden = false;
+        document.getElementById("email").required = document.getElementById(
+          "bukti",
+        ).required = true;
+        tombol.textContent = "Kirim pesanan";
+        form.onsubmit = function (e) {
+          e.preventDefault();
+          var file = document.getElementById("bukti").files[0];
+          if (file.size > 4e6) {
+            info.textContent = "Ukuran bukti maksimal 4 MB.";
+            return;
+          }
+          tombol.disabled = true;
+          info.textContent = "Mengirim...";
+          var reader = new FileReader();
+          reader.onload = function () {
+            fetch(SCRIPT_URL, {
+              method: "POST",
+              body: JSON.stringify({
+                nama: document.getElementById("nama").value,
+                email: document.getElementById("email").value,
+                jenis: document.getElementById("tier").value.split("|")[1],
+                jumlah: +document.getElementById("qty").value,
+                tipe: file.type,
+                bukti: reader.result.split(",")[1],
+              }),
+            })
+              .then(function (r) {
+                return r.json();
+              })
+              .then(function (r) {
+                if (!r.ok) throw new Error(r.error);
+                info.textContent =
+                  "Pesanan " +
+                  r.id +
+                  " masuk. QR dikirim ke email setelah disetujui.";
+                form.reset();
+              })
+              .catch(function () {
+                info.textContent =
+                  "Belum bisa dipastikan terkirim. Hubungi panitia sebelum kirim ulang.";
+              })
+              .finally(function () {
+                tombol.disabled = false;
+              });
+          };
+          reader.readAsDataURL(file);
+        };
+      }
     </script>
   </body>
 </html>
