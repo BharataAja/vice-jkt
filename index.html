@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Manrope:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -700,6 +700,105 @@
         overflow-x: clip;
         max-width: 100%;
       }
+
+      /* ---------- FONT ---------- */
+      :root {
+        --serif: "Montserrat", system-ui, sans-serif;
+      }
+      body,
+      body *,
+      body input,
+      body select,
+      body button {
+        font-family: "Montserrat", system-ui, sans-serif;
+        font-weight: 600;
+      }
+      header.nav,
+      header.nav * {
+        font-family: "Manrope", system-ui, sans-serif;
+      }
+      header.nav ul {
+        font-weight: 400;
+      }
+      #word,
+      #word span {
+        font-style: normal;
+      }
+      #word {
+        font-size: clamp(40px, 12vw, 160px);
+      }
+
+      /* ---------- POPUP EVENT ---------- */
+      .rows {
+        list-style: none;
+        margin: 0 0 20px;
+        padding: 0;
+      }
+      .rows li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--rim);
+      }
+      .rows small {
+        display: block;
+        color: var(--mute);
+        font-size: 12px;
+      }
+      dialog h3 {
+        margin: 16px 0 8px;
+        font-size: 13px;
+        color: var(--mute);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips span {
+        padding: 6px 14px;
+        border: 1px solid var(--rim);
+        border-radius: 999px;
+        font-size: 14px;
+      }
+      dialog details {
+        margin: 16px 0 0;
+        padding: 14px 18px;
+        border-radius: 18px;
+        box-shadow: none;
+      }
+      dialog form {
+        margin: 14px 0 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+      @media (max-width: 640px) {
+        dialog {
+          padding: 20px;
+          font-size: 14px;
+        }
+        dialog h2 {
+          font-size: 24px;
+          margin-top: 4px;
+        }
+        dialog .sub {
+          font-size: 12px;
+          margin-bottom: 8px;
+        }
+        dialog .btn.x {
+          padding: 6px 14px;
+          font-size: 12px;
+        }
+        .chips span {
+          padding: 4px 11px;
+          font-size: 12px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -837,70 +936,71 @@
       <button class="btn x">Tutup</button>
       <h2>Sharp Night</h2>
       <p class="sub">
-        Sabtu, 6 Februari 2027 di Fyne Jakarta.
-        <a href="https://maps.google.com/?q=Fyne+Jakarta" target="_blank" rel="noopener"
-          >Buka di Maps</a
-        >
+        6 Februari 2027, Fyne Jakarta.
+        <a href="https://maps.google.com/?q=Fyne+Jakarta" target="_blank" rel="noopener">Maps</a>
       </p>
-      <p><b>Headliner:</b> segera diumumkan</p>
-      <div class="lineup">
-        <div><b>Marshall</b><span>DJ</span></div>
-        <div><b>Aqeel</b><span>DJ</span></div>
-        <div><b>Hazel</b><span>DJ</span></div>
-        <div><b>Zan</b><span>DJ</span></div>
-        <div><b>Ska</b><span>DJ</span></div>
-        <div><b>Icey</b><span>DJ</span></div>
-        <div><b>Akira</b><span>MC</span></div>
+
+      <!-- Pilihan tiket -->
+      <ul class="rows">
+        <li>
+          <div>Early Bird<small>Masuk maks. 22:15 WIB</small></div>
+          <b>Rp 75.000</b>
+        </li>
+        <li>
+          <div>Presale 1<small>Masuk maks. 23:15 WIB</small></div>
+          <b>Rp 150.000</b>
+        </li>
+        <li>
+          <div>FDC<small>Bayar di tempat</small></div>
+          <b>Di pintu</b>
+        </li>
+      </ul>
+
+      <!-- Lineup -->
+      <h3>DJ</h3>
+      <div class="chips">
+        <span>Marshall</span><span>Aqeel</span><span>Hazel</span><span>Zan</span><span>Ska</span
+        ><span>Icey</span>
       </div>
-      <p class="partners">Media partner: Svvarative. Didukung oleh Hooks dan Micasa.</p>
-      <h3>Dress code dan rules</h3>
-      <div class="cols">
-        <div>
-          <h3>Pakaian</h3>
-          <p>
-            Formal attire: jas, blazer, kemeja, dasi, dress, atau setelan yang rapi. Sandal dan
-            celana pendek tidak diperbolehkan.
+      <h3>MC</h3>
+      <div class="chips"><span>Akira</span></div>
+      <h3>Headliner</h3>
+      <div class="chips"><span>Segera diumumkan</span></div>
+
+      <details>
+        <summary>Dress code dan rules</summary>
+        <p>Formal attire (jas, blazer, kemeja, dress). Tanpa sandal dan celana pendek.</p>
+        <p>Minimal 18 tahun, bawa KTP.</p>
+        <p>Tidak ada toleransi untuk pelecehan atau keributan.</p>
+        <p>Lewat batas masuk, denda Rp 100.000 per tiket.</p>
+      </details>
+
+      <details id="pesan">
+        <summary>Pesan tiket via WhatsApp</summary>
+        <form id="order">
+          <label
+            >Nama lengkap<input
+              id="nama"
+              required
+              autocomplete="name"
+              placeholder="Nama sesuai KTP"
+          /></label>
+          <label
+            >Jenis tiket<select id="tier">
+              <option value="75000|Early Bird">Early Bird: Rp 75.000</option>
+              <option value="150000|Presale 1">Presale 1: Rp 150.000</option>
+            </select></label
+          >
+          <label>Jumlah tiket<input id="qty" type="number" min="1" max="10" value="1" /></label>
+          <p class="total" id="total" aria-live="polite"></p>
+          <button class="btn solid" type="submit">Kirim pesanan ke panitia</button>
+          <p class="sub" style="margin: 0; font-size: 14px">
+            Panitia akan membalas dengan nomor rekening. Setelah transfer, kirim bukti bayar, lalu
+            kamu dapat konfirmasi tiket.
           </p>
-        </div>
-        <div>
-          <h3>Usia</h3>
-          <p>
-            Minimal 18 tahun. Bawa KTP atau identitas lain yang masih berlaku, kami cek di pintu
-            masuk.
-          </p>
-        </div>
-        <div>
-          <h3>Di dalam venue</h3>
-          <p>
-            Jaga diri dan temanmu. Tidak ada toleransi untuk pelecehan atau keributan, dan panitia
-            berhak mengeluarkan siapa pun yang melanggar.
-          </p>
-        </div>
-      </div>
-      <h3>Tiket</h3>
-      <p>
-        Early Bird Rp 75.000 (masuk maks. 22:15 WIB). Presale Rp 150.000 (masuk maks. 23:15 WIB).
-        Lewat batas, denda Rp 100.000 per tiket di pintu. Tanpa biaya admin.
-      </p>
-      <form id="order">
-        <h3>Pesan lewat WhatsApp</h3>
-        <label
-          >Nama lengkap<input id="nama" required autocomplete="name" placeholder="Nama sesuai KTP"
-        /></label>
-        <label
-          >Jenis tiket<select id="tier">
-            <option value="75000|Early Bird">Early Bird: Rp 75.000</option>
-            <option value="150000|Presale">Presale: Rp 150.000</option>
-          </select></label
-        >
-        <label>Jumlah tiket<input id="qty" type="number" min="1" max="10" value="1" /></label>
-        <p class="total" id="total" aria-live="polite"></p>
-        <button class="btn solid" type="submit">Kirim pesanan ke panitia</button>
-        <p class="sub" style="margin: 0; font-size: 14px">
-          Panitia akan membalas dengan nomor rekening. Setelah transfer, kirim bukti bayar, lalu
-          kamu dapat konfirmasi tiket.
-        </p>
-      </form>
+        </form>
+      </details>
+      <p class="sub">Media partner: Svvarative. Didukung Hooks dan Micasa.</p>
     </dialog>
     <!-- ========== POPUP PAST EVENT ========== -->
     <dialog id="dPast">
@@ -1082,6 +1182,7 @@
       };
       document.getElementById("rsvp").onclick = function () {
         eventDialog.showModal();
+        document.getElementById("pesan").open = true;
         document.getElementById("order").scrollIntoView();
         document.getElementById("nama").focus({ preventScroll: true });
       };
