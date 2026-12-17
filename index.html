@@ -868,7 +868,7 @@
         display: block;
         width: min(220px, 60%);
         margin: 0 auto;
-        border-radius: 14px;
+        border-radius: 16px;
       }
       dialog {
         overflow-x: hidden;
@@ -887,13 +887,47 @@
       }
       #bayar:not([hidden]) {
         display: grid;
-        gap: 14px;
+        gap: 16px;
       }
       dialog input,
       dialog select {
         width: 100%;
         min-width: 0;
         font-size: 16px;
+      }
+      @media (max-width: 640px) {
+        dialog {
+          max-height: 80vh;
+          max-height: 80dvh;
+          padding: 16px;
+        }
+        dialog form,
+        #bayar:not([hidden]) {
+          gap: 10px;
+        }
+        dialog label {
+          gap: 3px;
+          font-size: 12px;
+        }
+        dialog input,
+        dialog select {
+          padding: 8px 12px;
+          border-radius: 12px;
+        }
+        dialog details {
+          margin-top: 10px;
+          padding: 10px 14px;
+        }
+        dialog .rows li {
+          padding: 7px 0;
+        }
+        dialog h3 {
+          margin: 10px 0 6px;
+        }
+        #bayar img {
+          max-width: 180px !important;
+          justify-self: center;
+        }
       }
     </style>
   </head>
