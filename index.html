@@ -870,6 +870,12 @@
         margin: 0 auto;
         border-radius: 16px;
       }
+
+      /* ---------- PERBAIKAN FORM POPUP ---------- */
+      dialog,
+      dialog * {
+        box-sizing: border-box;
+      }
       dialog {
         overflow-x: hidden;
       }
@@ -889,11 +895,30 @@
         display: grid;
         gap: 16px;
       }
+      dialog form label,
+      dialog form > button {
+        width: 100%;
+        justify-self: stretch;
+      }
       dialog input,
       dialog select {
         width: 100%;
         min-width: 0;
+        min-height: 0;
+        height: 40px;
+        padding: 6px 12px;
         font-size: 16px;
+      }
+      dialog input[type="file"] {
+        font-size: 13px;
+        padding: 8px;
+      }
+      #bayar img {
+        justify-self: center;
+      }
+      #bayar .sub,
+      #status {
+        text-align: center;
       }
       @media (max-width: 640px) {
         dialog {
@@ -911,7 +936,6 @@
         }
         dialog input,
         dialog select {
-          padding: 8px 12px;
           border-radius: 12px;
         }
         dialog details {
@@ -926,7 +950,6 @@
         }
         #bayar img {
           max-width: 180px !important;
-          justify-self: center;
         }
       }
     </style>
@@ -1655,25 +1678,13 @@
         };
       }
     </script>
-    <style>
-      dialog form label,
-      dialog form > button {
-        width: 100%;
-        max-width: 300px;
-        justify-self: center;
-      }
-      dialog input,
-      dialog select {
-        min-height: 0;
-        height: 40px;
-        padding: 6px 12px;
-      }
-      dialog input[type="file"] {
-        font-size: 13px;
-        padding: 8px;
-      }
-    </style>
     <script>
+      /* ---------- ANIMASI BUKA / TUTUP DI POPUP ---------- */
+      if (SCRIPT_URL)
+        document.querySelector("#pesan summary").textContent = "Pesan tiket";
+      if (SCRIPT_URL)
+        document.querySelector("#order > p.sub").textContent =
+          "Setelah pembayaran disetujui panitia, QR tiket dikirim ke email kamu.";
       document.querySelectorAll("dialog details").forEach(function (d) {
         var judul = d.querySelector("summary"),
           anim,
