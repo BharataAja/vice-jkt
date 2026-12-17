@@ -1235,7 +1235,7 @@
               style="width: 100%; max-width: 260px; border-radius: 16px"
             />
             <label
-              >Bukti bayar<input id="bukti" type="file" accept="image/*"
+              >Bukti bayar<input id="bukti" type="file" accept="image/jpeg,image/png,image/webp"
             /></label>
           </div>
           <p id="status" role="status"></p>
@@ -1331,10 +1331,15 @@
       function rp(n) {
         return "Rp " + n.toLocaleString("id-ID");
       }
+      /* Kode unik 3 digit supaya transfer gampang dicocokkan dengan mutasi */
+      var KODE = 0;
+      try { KODE = +sessionStorage.getItem("kode") || 0; } catch (e) {}
+      if (!KODE) KODE = 1 + Math.floor(Math.random() * 999);
+      try { sessionStorage.setItem("kode", KODE); } catch (e) {}
       function calc() {
         var p = +tier.value.split("|")[0],
           q = Math.max(1, Math.min(10, +qty.value || 1));
-        total.textContent = "Total: " + rp(p * q);
+        total.textContent = "Total: " + rp(p * q + KODE) + " (termasuk kode unik)";
       }
       tier.onchange = qty.oninput = calc;
       calc();
@@ -1710,6 +1715,7 @@
                 email: document.getElementById("email").value,
                 jenis: document.getElementById("tier").value.split("|")[1],
                 jumlah: +document.getElementById("qty").value,
+                kode: KODE,
                 tipe: file.type,
                 bukti: reader.result.split(",")[1],
               }),
@@ -1718,7 +1724,10 @@
                 return r.json();
               })
               .then(function (r) {
-                if (!r.ok) throw new Error(r.error);
+                if (!r.ok) {
+                  info.textContent = r.error;
+                  return;
+                }
                 info.textContent = "";
                 tampilkanSukses(r.id);
               })
