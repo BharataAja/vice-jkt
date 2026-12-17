@@ -1655,5 +1655,56 @@
         };
       }
     </script>
+    <style>
+      dialog form label,
+      dialog form > button {
+        width: 100%;
+        max-width: 300px;
+        justify-self: center;
+      }
+      dialog input,
+      dialog select {
+        min-height: 0;
+        height: 40px;
+        padding: 6px 12px;
+      }
+      dialog input[type="file"] {
+        font-size: 13px;
+        padding: 8px;
+      }
+    </style>
+    <script>
+      document.querySelectorAll("dialog details").forEach(function (d) {
+        var judul = d.querySelector("summary"),
+          anim,
+          menutup = false;
+        judul.addEventListener("click", function (e) {
+          e.preventDefault();
+          var buka = !d.open || menutup;
+          var dari = d.offsetHeight;
+          if (anim) anim.cancel();
+          menutup = !buka;
+          if (buka) d.open = true;
+          var gaya = getComputedStyle(d);
+          var ke = buka
+            ? d.offsetHeight
+            : judul.offsetHeight +
+              parseFloat(gaya.paddingTop) +
+              parseFloat(gaya.paddingBottom) +
+              parseFloat(gaya.borderTopWidth) +
+              parseFloat(gaya.borderBottomWidth);
+          d.style.overflow = "hidden";
+          anim = d.animate(
+            { height: [dari + "px", ke + "px"] },
+            { duration: 380, easing: "cubic-bezier(.4,0,.2,1)" },
+          );
+          anim.onfinish = function () {
+            if (menutup) d.open = false;
+            menutup = false;
+            d.style.overflow = "";
+          };
+        });
+      });
+    </script>
   </body>
 </html>
