@@ -979,6 +979,12 @@
       #bayar img {
         align-self: center;
       }
+      .note-spam {
+        padding: 12px 16px;
+        border: 1px solid #fbbf24;
+        border-radius: 16px;
+        color: #fde68a;
+      }
     </style>
   </head>
   <body>
@@ -1649,6 +1655,32 @@
     </script>
     <script>
       /* ---------- RSVP OTOMATIS ---------- */
+      /* Popup setelah pesanan masuk. Ditutup = halaman mulai lagi dari awal. */
+      function tampilkanSukses(id) {
+        document.querySelectorAll("dialog[open]").forEach(function (d) {
+          d.close();
+        });
+        var ok = document.createElement("dialog");
+        ok.style.textAlign = "center";
+        ok.innerHTML =
+          "<h2>RSVP kamu sudah masuk ✓</h2>" +
+          "<p>Data kamu sudah tersimpan di database Vice JKT. Tinggal tunggu di-approve panitia.</p>" +
+          "<p>ID pesanan: <b>" +
+          id.replace(/[^A-Za-z0-9-]/g, "") +
+          "</b></p>" +
+          '<p class="note-spam">⚠️ Setelah di-approve, QR tiket dikirim ke email. Cek juga folder <b>Spam</b>.</p>' +
+          '<button type="button" class="btn solid">Oke, mengerti</button>';
+        document.body.appendChild(ok);
+        ok.querySelector("button").onclick = function () {
+          ok.close();
+        };
+        ok.addEventListener("close", function () {
+          history.scrollRestoration = "manual";
+          scrollTo(0, 0);
+          location.replace(location.pathname);
+        });
+        ok.showModal();
+      }
       var SCRIPT_URL =
         "https://script.google.com/macros/s/AKfycbz8phaejTVK-S7tKCuxIm-cYDgsFV_0RfBOaKDFvadkx4YsMWBixpccX22cAnoYDO2nUQ/exec"; // tempel URL web app Apps Script (.../exec) di sini
       if (SCRIPT_URL) {
@@ -1687,11 +1719,8 @@
               })
               .then(function (r) {
                 if (!r.ok) throw new Error(r.error);
-                info.textContent =
-                  "Pesanan " +
-                  r.id +
-                  " masuk. QR dikirim ke email setelah disetujui.";
-                form.reset();
+                info.textContent = "";
+                tampilkanSukses(r.id);
               })
               .catch(function () {
                 info.textContent =
@@ -1711,7 +1740,7 @@
         document.querySelector("#pesan summary").textContent = "Pesan tiket";
       if (SCRIPT_URL)
         document.querySelector("#order > p.sub").textContent =
-          "Setelah pembayaran disetujui panitia, QR tiket dikirim ke email kamu.";
+          "Setelah pembayaran disetujui panitia, QR tiket dikirim ke email kamu. Cek juga folder Spam.";
       document.querySelectorAll("dialog details").forEach(function (d) {
         var judul = d.querySelector("summary"),
           anim,
