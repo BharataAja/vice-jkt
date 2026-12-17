@@ -870,6 +870,31 @@
         margin: 0 auto;
         border-radius: 16px;
       }
+      dialog {
+        overflow-x: hidden;
+      }
+      dialog details,
+      dialog form,
+      dialog label,
+      #bayar {
+        min-width: 0;
+        max-width: 100%;
+      }
+      dialog form,
+      dialog label,
+      #bayar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #bayar:not([hidden]) {
+        display: grid;
+        gap: 16px;
+      }
+      dialog input,
+      dialog select {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+      }
     </style>
   </head>
   <body>
