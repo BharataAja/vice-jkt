@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sharp Night by Vice JKT: Tiket &amp; Info</title>
+<meta name="claude:search" content="Halaman event dan tiket untuk Sharp Night, pesta malam formal attire dari Vice JKT di Fyne Jakarta pada 6 Februari 2027. Ada hitung mundur, tier tiket Early Bird dan Presale, form pesan tiket lewat WhatsApp, lineup, dress code, dan FAQ. Tampilan gelap bergaya liquid glass iOS dengan header yang berubah jadi pulau melayang saat di-scroll.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#f1f0f7;--mute:#a7a4b8;--glow:#8b5cf6;--glow2:#c4b5fd;
+--serif:"Bodoni Moda","Didot",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+--glass:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+--rim:rgba(255,255,255,.16);
+color-scheme:dark;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(520px 420px at 12% 8%,rgba(139,92,246,.42),transparent 70%),radial-gradient(560px 460px at 92% 38%,rgba(99,102,241,.30),transparent 70%),radial-gradient(520px 420px at 25% 92%,rgba(192,132,252,.26),transparent 70%)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow2);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* liquid glass */
+.glass,.tier,form,.note,details,.lineup div,.btn{background:var(--glass);border:1px solid var(--rim);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 22px rgba(255,255,255,.03),0 12px 40px rgba(0,0,0,.45);
+-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.tier,form,.note,details,.lineup div,.btn,.island .bar{background:#17141f}}
+
+/* header: menyatu di atas, jadi pulau melayang saat scroll */
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;padding-top:env(safe-area-inset-top,0px);pointer-events:none}
+.bar{pointer-events:auto;width:100%;max-width:100%;height:62px;margin-top:0;display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:0 max(22px,calc((100% - 1040px)/2 + 22px));border-radius:0;background:rgba(0,0,0,0);border:1px solid transparent;border-bottom-color:rgba(255,255,255,.08);
+box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+transition:max-width .6s cubic-bezier(.34,1.35,.5,1),margin-top .5s cubic-bezier(.34,1.35,.5,1),height .45s ease,padding .5s ease,border-radius .5s ease,background .4s ease,border-color .4s ease,box-shadow .4s ease}
+.island .bar{max-width:min(600px,calc(100% - 24px));height:54px;margin-top:12px;padding:0 8px 0 24px;border-radius:999px;
+background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05)),rgba(14,11,22,.55);border-color:var(--rim);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 14px 44px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5);
+-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%)}
+.brand{font:700 22px var(--serif);text-decoration:none;letter-spacing:.02em}
+.bar ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mute)}
+.bar ul a{text-decoration:none}.bar ul a:hover{color:var(--ink)}
+.island .bar ul{gap:16px}
+
+.btn{display:inline-block;border-radius:999px;color:var(--ink);padding:12px 26px;font:700 15px var(--sans);text-decoration:none;cursor:pointer;transition:background .25s,box-shadow .25s,transform .2s}
+.btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 30px rgba(139,92,246,.6),0 12px 40px rgba(0,0,0,.45)}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:linear-gradient(180deg,#fff,#d9d4ee);color:#000;border-color:#fff}
+.bar .btn{padding:10px 20px;font-size:14px}
+
+.hero{position:relative;overflow:hidden;padding:140px 0 76px}
+.hero::before{content:"";position:absolute;left:-10%;right:-10%;top:52%;height:1px;transform:rotate(-8deg);background:linear-gradient(90deg,transparent,var(--glow2),transparent);box-shadow:0 0 22px 3px var(--glow);animation:cut 1.4s ease-out both}
+@keyframes cut{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hero p.meta{color:var(--mute);margin:0 0 18px}
+h1{margin:0;font:700 clamp(68px,17vw,190px)/.86 var(--serif);letter-spacing:-.02em;background:linear-gradient(180deg,#fff 10%,#9d9bb0 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{display:block;font-style:italic;font-weight:500;padding-left:.45em}
+.hero .lede{max-width:46ch;margin:34px 0 28px;color:#d6d4e2;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.count{display:inline-flex;gap:8px;margin-top:46px}
+.count div{min-width:74px;padding:14px 12px;text-align:center;border-radius:22px;background:var(--glass);border:1px solid var(--rim);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.count b{display:block;font:500 34px/1 var(--serif);font-variant-numeric:tabular-nums}
+.count small{color:var(--mute);font-size:13px}
+section{padding:72px 0}
+h2{font:700 clamp(32px,5vw,48px)/1.1 var(--serif);margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 30px;max-width:56ch}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tier{border-radius:30px;padding:28px;display:flex;flex-direction:column;gap:6px}
+.tier.hot{background:linear-gradient(135deg,rgba(167,139,250,.32),rgba(139,92,246,.08));border-color:rgba(196,181,253,.5)}
+.tier h3{margin:0;font:500 24px var(--serif)}
+.price{font:700 38px/1.1 var(--serif);margin:8px 0}
+.tier p{margin:0;color:#c3c0d3;font-size:14px}
+.note{margin-top:16px;padding:16px 22px;border-radius:22px;color:#d6d4e2;font-size:15px}
+form{margin-top:40px;border-radius:30px;padding:30px;display:grid;gap:16px;max-width:560px}
+form h3{margin:0;font:500 26px var(--serif)}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--ink);padding:13px 16px;font:inherit;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+option{background:#15111f;color:#fff}
+.total{margin:0;font-size:15px;color:#d6d4e2}
+.lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.lineup div{border-radius:24px;padding:22px 20px}
+.lineup b{display:block;font:500 22px var(--serif)}
+.lineup span{color:var(--mute);font-size:13px}
+.partners{margin-top:26px;color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px}
+.cols h3{font:500 24px var(--serif);margin:0 0 8px}
+.cols p{margin:0;color:#d6d4e2}
+details{border-radius:24px;padding:18px 24px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--glow2);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:12px 0 0;color:#d6d4e2;max-width:62ch}
+footer{padding:44px 0 60px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+@media(max-width:640px){.bar ul{display:none}.count div{min-width:62px}.count b{font-size:28px}.hero{padding-top:110px}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}html{scroll-behavior:auto}.bar{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="bar">
+<a class="brand" href="#top">Vice</a>
+<ul><li><a href="#tiket">Tiket</a></li><li><a href="#lineup">Lineup</a></li><li><a href="#aturan">Dress code</a></li><li><a href="#faq">FAQ</a></li><li><a href="#venue">Venue</a></li></ul>
+<a class="btn" href="#tiket">Beli tiket</a>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+<p class="meta">Vice JKT mempersembahkan: Sabtu, 6 Februari 2027 di Fyne Jakarta</p>
+<h1>Sharp<span>Night</span></h1>
+<p class="lede">Satu malam formal attire. Datang rapi, pulang berantakan. Jas, kemeja, dress, atau apa pun yang terlihat tajam.</p>
+<div class="cta"><a class="btn solid" href="#tiket">Pesan tiket</a><a class="btn" href="#aturan">Lihat dress code</a></div>
+<div class="count" id="count" aria-label="Hitung mundur menuju 6 Februari 2027">
+<div><b id="d">00</b><small>hari</small></div><div><b id="h">00</b><small>jam</small></div><div><b id="m">00</b><small>menit</small></div><div><b id="s">00</b><small>detik</small></div></div>
+</div></div>
+
+<section id="tiket"><div class="wrap">
+<h2>Tiket</h2>
+<p class="sub">Satu tiket berlaku untuk satu orang. Harga sudah bersih, tanpa biaya admin tambahan.</p>
+<div class="tiers">
+<article class="tier"><h3>Early Bird</h3><div class="price">Rp 75.000</div><p>Masuk paling lambat pukul 22:15 WIB</p></article>
+<article class="tier hot"><h3>Presale</h3><div class="price">Rp 150.000</div><p>Masuk paling lambat pukul 23:15 WIB</p></article>
+</div>
+<p class="note">Lewat batas masuk (22:15 untuk Early Bird, 23:15 untuk Presale), kamu kena denda Rp 100.000 per tiket di pintu.</p>
+
+<form id="order">
+<h3>Pesan lewat WhatsApp</h3>
+<label>Nama lengkap<input id="nama" required autocomplete="name" placeholder="Nama sesuai KTP"></label>
+<label>Jenis tiket<select id="tier"><option value="75000|Early Bird">Early Bird: Rp 75.000</option><option value="150000|Presale">Presale: Rp 150.000</option></select></label>
+<label>Jumlah tiket<input id="qty" type="number" min="1" max="10" value="1"></label>
+<p class="total" id="total" aria-live="polite"></p>
+<button class="btn solid" type="submit">Kirim pesanan ke panitia</button>
+<p class="sub" style="margin:0;font-size:14px">Panitia akan membalas dengan nomor rekening. Setelah transfer, kirim bukti bayar, lalu kamu dapat konfirmasi tiket.</p>
+</form>
+</div></section>
+
+<section id="lineup"><div class="wrap">
+<h2>Lineup</h2>
+<p class="sub">Susunan DJ dan MC malam itu.</p>
+<div class="lineup">
+<div><b>Marshall</b><span>DJ</span></div><div><b>Aqeel</b><span>DJ</span></div><div><b>Hazel</b><span>DJ</span></div>
+<div><b>Zan</b><span>DJ</span></div><div><b>Ska</b><span>DJ</span></div><div><b>Icey</b><span>DJ</span></div><div><b>Akira</b><span>MC</span></div>
+</div>
+<p class="partners">Media partner: Svvarative. Didukung oleh Hooks dan Micasa.</p>
+</div></section>
+
+<section id="aturan"><div class="wrap">
+<h2>Dress code dan aturan</h2>
+<p class="sub">Temanya formal. Tampil rapi itu syarat masuk.</p>
+<div class="cols">
+<div><h3>Pakaian</h3><p>Formal attire: jas, blazer, kemeja, dasi, dress, atau setelan yang rapi. Sandal dan celana pendek tidak diperbolehkan.</p></div>
+<div><h3>Usia</h3><p>Minimal 18 tahun. Bawa KTP atau identitas lain yang masih berlaku, kami cek di pintu masuk.</p></div>
+<div><h3>Di dalam venue</h3><p>Jaga diri dan temanmu. Tidak ada toleransi untuk pelecehan atau keributan, dan panitia berhak mengeluarkan siapa pun yang melanggar.</p></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Pertanyaan umum</h2><p class="sub">Yang paling sering ditanyakan sebelum beli tiket.</p>
+<details><summary>Bagaimana cara bayar dan dapat tiket?</summary><p>Isi form di atas, kirim ke WhatsApp panitia, lalu transfer sesuai nominal. Setelah bukti transfer dicek, kamu dapat konfirmasi tiket dari panitia.</p></details>
+<details><summary>Kalau datang lewat batas masuk bagaimana?</summary><p>Early Bird yang datang setelah 22:15 dan Presale yang datang setelah 23:15 dikenai denda Rp 100.000 per tiket di pintu.</p></details>
+<details><summary>Boleh pakai kaus dan sneakers?</summary><p>Tema malam ini formal. Kaus oblong, sandal, dan celana pendek tidak masuk. Sepatu tertutup yang rapi aman.</p></details>
+<details><summary>Apakah ada biaya admin tambahan?</summary><p>Tidak ada. Harga yang tertera sudah bersih.</p></details>
+<details><summary>Bisa reservasi meja?</summary><p>Bisa. Hubungi panitia lewat WhatsApp untuk info meja dan minimum charge.</p></details>
+</div></section>
+
+<section id="venue"><div class="wrap">
+<h2>Venue</h2>
+<p class="sub">Fyne Jakarta, Sabtu 6 Februari 2027.</p>
+<a class="btn" href="https://maps.google.com/?q=Fyne+Jakarta" target="_blank" rel="noopener">Buka di Google Maps</a>
+</div></section>
+
+<footer><div class="wrap"><span>Vice JKT. Semua hak dilindungi.</span><span><a href="https://www.instagram.com/vicejkt/" target="_blank" rel="noopener">@vicejkt</a></span></div></footer>
+
+<script>
+var WA="6287786905013"; /* ganti dengan nomor WhatsApp panitia, format 62xxxxxxxxxx */
+var nav=document.getElementById("nav"),isl=false,tick2=false;
+function sync(){tick2=false;var y=window.scrollY||0;
+if(!isl&&y>40){isl=true;nav.classList.add("island")}
+else if(isl&&y<10){isl=false;nav.classList.remove("island")}}
+window.addEventListener("scroll",function(){if(!tick2){tick2=true;requestAnimationFrame(sync)}},{passive:true});sync();
+var target=new Date("2027-02-06T00:00:00+07:00").getTime();
+function pad(n){return String(n).padStart(2,"0")}
+function tick(){var t=Math.max(0,target-Date.now());
+document.getElementById("d").textContent=pad(Math.floor(t/864e5));
+document.getElementById("h").textContent=pad(Math.floor(t%864e5/36e5));
+document.getElementById("m").textContent=pad(Math.floor(t%36e5/6e4));
+document.getElementById("s").textContent=pad(Math.floor(t%6e4/1e3))}
+tick();setInterval(tick,1000);
+var tier=document.getElementById("tier"),qty=document.getElementById("qty"),total=document.getElementById("total");
+function rp(n){return "Rp "+n.toLocaleString("id-ID")}
+function calc(){var p=+tier.value.split("|")[0],q=Math.max(1,Math.min(10,+qty.value||1));total.textContent="Total: "+rp(p*q)}
+tier.onchange=qty.oninput=calc;calc();
+document.getElementById("order").onsubmit=function(e){e.preventDefault();
+var parts=tier.value.split("|"),q=Math.max(1,Math.min(10,+qty.value||1)),n=document.getElementById("nama").value.trim();
+var msg="Halo Vice JKT, saya "+n+" mau pesan "+q+" tiket "+parts[1]+" untuk Sharp Night (6 Februari 2027). Total "+rp(+parts[0]*q)+". Mohon info pembayarannya.";
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener")};
+</script>
+</body>
+</html>
