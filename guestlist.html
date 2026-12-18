@@ -34,11 +34,15 @@
     <main>
       <h1>GUESTLIST</h1>
       <p>Sharp Night, 6 Februari 2027, Fyne Jakarta</p>
-      <div id="inv" hidden>
-        <p>Download invitation, posting ke Instagram Story, dan tag <b>@vacejkt</b>.</p>
-        <img src="invitation.jpg" alt="Invitation" style="width:100%;border-radius:16px;margin-bottom:8px" />
-        <a href="invitation.jpg" download style="color:#c4b5fd">Download invitation</a>
-      </div>
+      <img src="invitation-preview.webp" alt="Invitation Sharp Night" width="540" height="960"
+        style="width:100%;height:auto;border-radius:16px;margin:4px 0 10px" />
+      <a href="invitation.png" download="invitation-sharp-night.png"
+        style="display:block;text-align:center;padding:13px;border-radius:999px;border:1px solid #8b5cf6;color:#c4b5fd;font-weight:700;text-decoration:none;margin-bottom:14px">Download invitation</a>
+      <p><b>Cara daftar:</b><br />
+        1. Download invitation di atas.<br />
+        2. Posting ke Instagram Story, ganti tulisan "nama kamu" dengan namamu, dan tag <b>@vacejkt</b>.<br />
+        3. Follow @vacejkt.<br />
+        4. Isi form di bawah dan upload screenshotnya.</p>
       <p class="warn">Link ini privat, jangan dibagikan. Pendaftaran di luar nama kamu bisa dibatalkan.</p>
       <form id="f" autocomplete="on">
         <label>Nama lengkap<input id="nama" required maxlength="80" autocomplete="name" /></label>
@@ -47,7 +51,7 @@
         <label>Jumlah orang<select id="pax"><option value="1">1 orang</option><option value="2">2 orang (kamu + 1 teman)</option></select></label>
         <label>Screenshot profil <a href="https://www.instagram.com/vacejkt/" target="_blank" rel="noopener" style="color:#c4b5fd">@vacejkt</a> yang sudah kamu follow (tombol "Following" kelihatan)
           <input id="follow" type="file" required accept="image/jpeg,image/png,image/webp" /></label>
-        <label>Screenshot Instagram Story kamu yang memuat invitation
+        <label>Screenshot Instagram Story kamu yang memuat invitation dengan namamu
           <input id="story" type="file" required accept="image/jpeg,image/png,image/webp" /></label>
         <p class="sub" style="font-size:14px">Panitia mengecek kedua screenshot sebelum QR dikirim ke emailmu. Screenshot palsu atau milik orang lain membuat pendaftaran dibatalkan.</p>
         <p id="info" role="status" aria-live="polite"></p>
@@ -64,10 +68,6 @@
       var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybuF0cQFnfaHz_lyoJYvULsFBRUiNoqkQ19tQNgX-3_HlJJV0gXK5w-50MLSxCo-5V/exec";
       var sumber = (new URLSearchParams(location.search).get("s") || "").slice(0, 20);
       var f = document.getElementById("f"), info = document.getElementById("info"), btn = document.getElementById("kirim");
-      var probe = new Image();
-      probe.onload = function () { document.getElementById("inv").hidden = false; };
-      probe.src = "invitation.jpg";
-
       /* Perkecil screenshot di HP supaya upload cepat */
       function kecil(file) {
         return new Promise(function (ok, gagal) {
