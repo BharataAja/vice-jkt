@@ -214,11 +214,14 @@ function guestlist_(d, ukuran) {
     if (ukuran > 6e6) tolak_("Data terlalu besar");
     const nama = String(d.nama || "").replace(/[\x00-\x1f]/g, " ").trim().slice(0, 80);
     const email = String(d.email || "").trim().toLowerCase();
-    const ig = String(d.ig || "").trim().toLowerCase().replace(/^@/, "");
+    const ig = String(d.ig || "").trim().toLowerCase()
+      .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//, "").replace(/[\/?].*$/, "").replace(/^@/, "");
     const pax = 1, sumber = String(d.sumber || "").replace(/[^A-Za-z0-9 ._-]/g, "").trim().slice(0, 30).toUpperCase();
     if (!sumber) tolak_("Isi nama PR yang memberi guestlist");
-    if (!nama || email.length > 100 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(email) ||
-        !/^[a-z0-9._]{1,30}$/.test(ig) || typeof d.follow !== "string" || typeof d.story !== "string") tolak_("Data tidak valid");
+    if (!nama) tolak_("Isi nama lengkap");
+    if (email.length > 100 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(email)) tolak_("Format email tidak valid");
+    if (!/^[a-z0-9._]{1,30}$/.test(ig)) tolak_("Username Instagram tidak valid (hanya huruf, angka, titik, dan garis bawah)");
+    if (typeof d.follow !== "string" || typeof d.story !== "string") tolak_("Screenshot tidak terkirim, coba lagi");
     const bukti = [d.follow, d.story].map((b64) => {
       const b = Utilities.base64Decode(b64);
       if (!tipeGambar_(b)) tolak_("Screenshot tidak terbaca sebagai gambar, coba screenshot ulang");
