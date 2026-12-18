@@ -1162,15 +1162,23 @@
       <!-- Pilihan tiket -->
       <ul class="rows">
         <li>
-          <div>Early Bird<small>Harga paling hemat. Masuk maks. 22:15 WIB</small></div>
+          <div>
+            Early Bird<small>Harga paling hemat. Masuk maks. 22:15 WIB</small>
+          </div>
           <b>Rp 75.000</b>
         </li>
         <li>
-          <div>Presale 1<small>Waktu masuk lebih longgar, maks. 23:15 WIB</small></div>
+          <div>
+            Presale 1<small>Waktu masuk lebih longgar, maks. 23:15 WIB</small>
+          </div>
           <b>Rp 150.000</b>
         </li>
         <li>
-          <div>VIP<small>Bebas masuk jam berapa saja, tanpa denda keterlambatan</small></div>
+          <div>
+            VIP<small
+              >Bebas masuk jam berapa saja, tanpa denda keterlambatan</small
+            >
+          </div>
           <b>Rp 250.000</b>
         </li>
         <li>
@@ -1178,9 +1186,14 @@
           <b>Di pintu</b>
         </li>
       </ul>
-      <a class="btn" style="display:block;text-align:center;margin:14px 0"
+      <a
+        class="btn"
+        style="display: block; text-align: center; margin: 14px 0"
         href="https://wa.me/6287786905013?text=Halo%20Vace%20JKT%2C%20saya%20mau%20open%20table%20di%20Sharp%20Night%20(6%20Februari%202027%2C%20Fyne%20Jakarta).%20Nama%3A%20%0AJumlah%20orang%3A%20"
-        target="_blank" rel="noopener">Open Table via WhatsApp</a>
+        target="_blank"
+        rel="noopener"
+        >Open Table via WhatsApp</a
+      >
 
       <!-- Lineup -->
       <h3>DJ</h3>
@@ -1690,7 +1703,7 @@
         ok.showModal();
       }
       var SCRIPT_URL =
-        "https://script.google.com/macros/s/AKfycbybuF0cQFnfaHz_lyoJYvULsFBRUiNoqkQ19tQNgX-3_HlJJV0gXK5w-50MLSxCo-5V/exec"; // tempel URL web app Apps Script (.../exec) di sini
+        "https://script.google.com/macros/s/AKfycbxqJc65cGxBVlyJGFAtH0sVioeu8opdW9iZc9IwVB0yL6QoALBePPiDrtRuesReuzl6/exec"; // tempel URL web app Apps Script (.../exec) di sini
       if (SCRIPT_URL) {
         var form = document.getElementById("order"),
           info = document.getElementById("status");
@@ -1709,7 +1722,9 @@
               var img = new Image();
               img.onerror = gagal;
               img.onload = function () {
-                var lebar = 1600, q = 0.85, out;
+                var lebar = 1600,
+                  q = 0.85,
+                  out;
                 for (var i = 0; i < 3; i++) {
                   var k = Math.min(1, lebar / Math.max(img.width, img.height)),
                     c = document.createElement("canvas");
@@ -1721,7 +1736,8 @@
                   g.drawImage(img, 0, 0, c.width, c.height);
                   out = c.toDataURL("image/jpeg", q).split(",")[1];
                   if (out.length < 2.5e6) break;
-                  lebar -= 400; q -= 0.15;
+                  lebar -= 400;
+                  q -= 0.15;
                 }
                 ok(out);
               };
@@ -1772,7 +1788,10 @@
               });
           };
           kecilGambar(file)
-            .then(function (b64) { reader.result = "x," + b64; reader.onload(); })
+            .then(function (b64) {
+              reader.result = "x," + b64;
+              reader.onload();
+            })
             .catch(function () {
               info.textContent = "File tidak bisa dibaca sebagai gambar.";
               tombol.disabled = false;
