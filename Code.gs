@@ -1,6 +1,7 @@
 const EVENT = "Sharp Night, 6 Februari 2027, Fyne Jakarta";
 const TGL_EVENT = [2027, 1, 6]; // tahun, bulan (0 = Januari), tanggal
 const H_PESANAN = ["Waktu","ID","Nama","Email","Jenis","Jumlah","Total","Bukti","Status","Sidik bukti","Catatan","Diproses oleh"];
+const H_GUEST = ["Waktu","ID","Nama","Email","Instagram","Pax","Sumber","Status","Catatan","Diproses oleh","Bukti follow","Bukti story","Sidik bukti"];
 const H_TIKET = ["Token","ID","Nama","Jenis","Batas masuk","Waktu masuk","Status","Denda","Denda lunas"];
 
 const props_ = () => PropertiesService.getScriptProperties();
@@ -8,6 +9,7 @@ const ss_ = () => SpreadsheetApp.getActive();
 const aman_ = (t) => (/^[=+\-@]/.test(t) ? "'" + t : t);
 const esc_ = (t) => String(t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const json_ = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+const atur_ = (n) => sheet_("Pengaturan").getRange("G" + n).getValue();
 const tolak_ = (m) => { const e = new Error(m); e.publik = true; throw e; };
 
 function log_(aksi, detail) {
@@ -46,6 +48,26 @@ function setup() {
     atur.getRange("D2:D3").setNumberFormat("dd/MM/yyyy HH:mm");
   }
 
+  if (!atur.getRange("A4").getValue()) {
+    atur.getRange("A4:D4").setValues([["Guestlist", 0, 100, new Date("2027-02-06T22:30:00+07:00")]]);
+    atur.getRange("D4").setNumberFormat("dd/MM/yyyy HH:mm");
+  }
+  if (!atur.getRange("F3").getValue()) {
+    atur.getRange("F3:G5").setValues([
+      ["Batas FDC guestlist", new Date("2027-02-07T00:00:00+07:00")],
+      ["Biaya FDC", 0],
+      ["Guestlist dibuka (YA/TIDAK)", "YA"],
+    ]);
+    atur.getRange("G3").setNumberFormat("dd/MM/yyyy HH:mm");
+  }
+  atur.getRange("G5").setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(["YA","TIDAK"]).setAllowInvalid(false).build());
+
+  const guest = sheet_("Guestlist", H_GUEST);
+  guest.getRange(1, 1, 1, H_GUEST.length).setValues([H_GUEST]);
+  guest.getRange("H2:H2000").setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(["MENUNGGU","APPROVE","TERKIRIM","DITOLAK"]).setAllowInvalid(false).build());
+
   const pesanan = sheet_("Pesanan", H_PESANAN);
   pesanan.getRange(1, 1, 1, H_PESANAN.length).setValues([H_PESANAN]);
   pesanan.getRange("I2:I2000").setDataValidation(SpreadsheetApp.newDataValidation()
@@ -58,34 +80,42 @@ function setup() {
   const tiket = sheet_("Tiket", H_TIKET);
   if (lama) data_("Tiket_lama").forEach((r) => tambahTiket_(r[0], r[1], r[2], r[3], r[4]));
 
+  const nTiket = tiket.getLastRow();
+  if (nTiket > 1) { // perbarui rumus tiket lama ke aturan terbaru
+    const rumus = [];
+    for (let n = 2; n <= nTiket; n++) rumus.push([rumusStatus_(n), rumusDenda_(n)]);
+    tiket.getRange(2, 7, nTiket - 1, 2).setFormulas(rumus);
+  }
   const rentang = tiket.getRange("A2:I2000");
   const warna = (rumus, bg) => SpreadsheetApp.newConditionalFormatRule()
     .whenFormulaSatisfied(rumus).setBackground(bg).setRanges([rentang]).build();
   tiket.setConditionalFormatRules([
-    warna('=AND($G2="TELAT",$I2<>TRUE)', "#f4a6a6"), // merah: belum bayar denda
-    warna('=AND($G2="TELAT",$I2=TRUE)', "#ffe2a8"),  // kuning: denda lunas
+    warna('=AND(OR($G2="TELAT",$G2="FDC"),$I2<>TRUE)', "#f4a6a6"), // merah: belum bayar
+    warna('=AND(OR($G2="TELAT",$G2="FDC"),$I2=TRUE)', "#ffe2a8"),  // kuning: sudah lunas
     warna('=$G2="TEPAT"', "#c9ecc9"),
   ]);
 
   const dash = sheet_("Dashboard");
   dash.clear();
   dash.appendRow(["Jenis","Kuota","Terjual","Menunggu","Sisa","Omzet tiket","Sudah masuk","Telat","Denda","Denda lunas"]);
-  [2, 3].forEach((n) => {
+  [2, 3, 4].forEach((n) => {
+    const gl = n === 4, G = (st) => "SUMIFS(Guestlist!F:F,Guestlist!H:H,\"" + st + "\")";
     const a = "$A" + n;
     dash.appendRow([
       "=Pengaturan!A" + n,
       "=Pengaturan!C" + n,
-      '=SUMIFS(Pesanan!F:F,Pesanan!E:E,' + a + ',Pesanan!I:I,"TERKIRIM")',
-      '=SUMIFS(Pesanan!F:F,Pesanan!E:E,' + a + ',Pesanan!I:I,"MENUNGGU")+SUMIFS(Pesanan!F:F,Pesanan!E:E,' + a + ',Pesanan!I:I,"APPROVE")',
+      gl ? "=" + G("TERKIRIM") : '=SUMIFS(Pesanan!F:F,Pesanan!E:E,' + a + ',Pesanan!I:I,"TERKIRIM")',
+      gl ? "=" + G("MENUNGGU") + "+" + G("APPROVE")
+         : '=SUMIFS(Pesanan!F:F,Pesanan!E:E,' + a + ',Pesanan!I:I,"MENUNGGU")+SUMIFS(Pesanan!F:F,Pesanan!E:E,' + a + ',Pesanan!I:I,"APPROVE")',
       "=B" + n + "-C" + n + "-D" + n,
-      '=SUMIFS(Pesanan!G:G,Pesanan!E:E,' + a + ',Pesanan!I:I,"TERKIRIM")',
+      gl ? 0 : '=SUMIFS(Pesanan!G:G,Pesanan!E:E,' + a + ',Pesanan!I:I,"TERKIRIM")',
       '=COUNTIFS(Tiket!D:D,' + a + ',Tiket!F:F,"<>")',
       '=COUNTIFS(Tiket!D:D,' + a + ',Tiket!G:G,"TELAT")',
       "=SUMIFS(Tiket!H:H,Tiket!D:D," + a + ")",
       "=SUMIFS(Tiket!H:H,Tiket!D:D," + a + ",Tiket!I:I,TRUE)",
     ]);
   });
-  [pesanan, tiket, dash, atur].forEach((s) => {
+  [pesanan, guest, tiket, dash, atur].forEach((s) => {
     s.setFrozenRows(1);
     s.getRange(1, 1, 1, s.getLastColumn()).setFontWeight("bold");
   });
@@ -95,13 +125,18 @@ function setup() {
   ScriptApp.newTrigger("saatDiedit").forSpreadsheet(ss_()).onEdit().create();
 }
 
+function rumusStatus_(n) {
+  return '=IF(F' + n + '="","BELUM MASUK",IF(AND(D' + n + '="Guestlist",F' + n + '>Pengaturan!$G$3),"FDC",IF(F' + n + '>E' + n + ',"TELAT","TEPAT")))';
+}
+function rumusDenda_(n) {
+  return '=IF(G' + n + '="TELAT",Pengaturan!$G$1,IF(G' + n + '="FDC",Pengaturan!$G$4,0))';
+}
 function tambahTiket_(token, id, nama, jenis, masuk) {
   const s = sheet_("Tiket", H_TIKET), n = s.getLastRow() + 1;
   s.appendRow([token, id, aman_(String(nama)), jenis,
     "=IFERROR(VLOOKUP(D" + n + ",Pengaturan!$A$2:$D$10,4,FALSE),\"\")",
     masuk || "",
-    '=IF(F' + n + '="","BELUM MASUK",IF(F' + n + '>E' + n + ',"TELAT","TEPAT"))',
-    '=IF(G' + n + '="TELAT",Pengaturan!$G$1,0)',
+    rumusStatus_(n), rumusDenda_(n),
   ]);
   s.getRange(n, 9).insertCheckboxes();
   s.getRange(n, 5, 1, 2).setNumberFormat("dd/MM HH:mm");
@@ -121,6 +156,7 @@ function doPost(e) {
   try {
     if (!e || e.postData.contents.length > 6e6) tolak_("Data terlalu besar");
     const d = JSON.parse(e.postData.contents);
+    if (d.tipe === "guestlist") return guestlist_(d, e.postData.contents.length);
     const q = Number(d.jumlah), kode = Number(d.kode);
     const nama = String(d.nama || "").replace(/[\x00-\x1f]/g, " ").trim().slice(0, 80);
     const email = String(d.email || "").trim().toLowerCase();
@@ -135,7 +171,7 @@ function doPost(e) {
 
     lock.waitLock(20000);
     const j = jenis_().find((x) => x.nama === d.jenis);
-    if (!j) tolak_("Jenis tiket tidak valid");
+    if (!j || j.harga <= 0) tolak_("Jenis tiket tidak valid");
     const cache = CacheService.getScriptCache();
     const slot = "order" + Math.floor(Date.now() / 6e5);
     const ke = Number(cache.get(slot) || 0) + 1;
@@ -162,6 +198,53 @@ function doPost(e) {
   }
 }
 
+function guestlist_(d, ukuran) {
+  const lock = LockService.getScriptLock();
+  try {
+    if (ukuran > 3e6) tolak_("Data terlalu besar");
+    const nama = String(d.nama || "").replace(/[\x00-\x1f]/g, " ").trim().slice(0, 80);
+    const email = String(d.email || "").trim().toLowerCase();
+    const ig = String(d.ig || "").trim().toLowerCase().replace(/^@/, "");
+    const pax = Number(d.pax), sumber = String(d.sumber || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+    if (!nama || email.length > 100 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(email) ||
+        !/^[a-z0-9._]{1,30}$/.test(ig) || ![1, 2].includes(pax) ||
+        typeof d.follow !== "string" || typeof d.story !== "string") tolak_("Data tidak valid");
+    const bukti = [d.follow, d.story].map((b64) => {
+      const b = Utilities.base64Decode(b64);
+      if (!tipeGambar_(b) || b.length > 1.5e6) tolak_("Screenshot harus JPG, PNG, atau WEBP");
+      return { b: b, tipe: tipeGambar_(b),
+        h: Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, b)) };
+    });
+    if (bukti[0].h === bukti[1].h) tolak_("Screenshot follow dan story harus berbeda");
+
+    lock.waitLock(20000);
+    if (String(atur_(5)).toUpperCase() !== "YA") tolak_("Pendaftaran guestlist sudah ditutup");
+    const cache = CacheService.getScriptCache(), slot = "gl" + Math.floor(Date.now() / 6e5);
+    const ke = Number(cache.get(slot) || 0) + 1;
+    if (ke > Number(atur_(2))) tolak_("Lagi ramai, coba 10 menit lagi");
+    const kuota = (jenis_().find((x) => x.nama === "Guestlist") || {}).kuota || 0;
+    const aktif = data_("Guestlist").filter((r) => r[7] !== "DITOLAK");
+    if (aktif.some((r) => String(r[3]).toLowerCase() === email || String(r[4]).toLowerCase() === ig))
+      tolak_("Email atau Instagram ini sudah terdaftar");
+    if (aktif.reduce((t, r) => t + Number(r[5]), 0) + pax > kuota) tolak_("Kuota guestlist sudah penuh");
+
+    const dipakai = aktif.map((r) => String(r[12] || "")).join("|").split("|");
+    if (bukti.some((x) => dipakai.includes(x.h))) tolak_("Screenshot ini sudah pernah dipakai");
+
+    cache.put(slot, String(ke), 900);
+    const id = "GL-" + Utilities.getUuid().slice(0, 8).toUpperCase();
+    const url = bukti.map((x, i) => DriveApp.createFile(Utilities.newBlob(x.b, x.tipe, id + (i ? "-story" : "-follow"))).getUrl());
+    sheet_("Guestlist", H_GUEST).appendRow([new Date(), id, aman_(nama), aman_(email), aman_(ig), pax, aman_(sumber), "MENUNGGU", "", "",
+      url[0], url[1], bukti[0].h + "|" + bukti[1].h]);
+    return json_({ ok: true, id: id });
+  } catch (err) {
+    if (!err.publik) console.error(err);
+    return json_({ ok: false, error: err.publik ? err.message : "Gagal memproses" });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function saatDiedit(e) {
   if (!e || !e.range || typeof e.range.getSheet !== "function") return;
   const r = e.range, s = r.getSheet(), nama = s.getName();
@@ -172,6 +255,7 @@ function saatDiedit(e) {
   try {
     for (let n = Math.max(2, r.getRow()); n <= r.getLastRow(); n++) {
       if (nama === "Pesanan" && kena(9)) prosesPesanan_(s, n, oleh);
+      if (nama === "Guestlist" && kena(8)) prosesPesanan_(s, n, oleh, true);
       if (nama === "Tiket" && kena(6)) rapikanJam_(s, n, oleh);
     }
   } finally {
@@ -191,8 +275,11 @@ function rapikanJam_(s, n, oleh) {
   log_("Jam masuk diubah manual", "baris " + n + " oleh " + oleh);
 }
 
-function prosesPesanan_(s, n, oleh) {
-  const [, id, nama, email, jenis, q, , , status] = s.getRange(n, 1, 1, 9).getValues()[0];
+function prosesPesanan_(s, n, oleh, guest) {
+  const v = s.getRange(n, 1, 1, 12).getValues()[0];
+  const [id, nama, email] = [v[1], v[2], v[3]];
+  const jenis = guest ? "Guestlist" : v[4], q = Number(v[5]), status = v[guest ? 7 : 8];
+  const kStatus = guest ? 8 : 9, kCatatan = guest ? 9 : 11;
   if (!id) return;
   log_("Status " + status, id + " oleh " + oleh);
   if (status !== "APPROVE") return;
@@ -206,7 +293,9 @@ function prosesPesanan_(s, n, oleh) {
       token.push(t);
     }
     const gambar = {};
-    let html = "<p>Halo " + esc_(nama) + ", pembayaran sudah diterima. Ini tiket " + esc_(jenis) + " untuk " + EVENT + ".</p>";
+    let html = "<p>Halo " + esc_(nama) + ", " + (guest
+      ? "undangan guestlist kamu disetujui. Masuk maksimal jam 22.30; setelah itu ada biaya keterlambatan, dan lewat tengah malam berlaku FDC."
+      : "pembayaran sudah diterima.") + " Ini tiket " + esc_(jenis) + " untuk " + EVENT + ".</p>";
     token.forEach((t, i) => {
       const url = props_().getProperty("URL") + "?t=" + t;
       gambar["qr" + i] = UrlFetchApp.fetch("https://quickchart.io/qr?size=300&text=" + encodeURIComponent(url))
@@ -215,10 +304,10 @@ function prosesPesanan_(s, n, oleh) {
     });
     MailApp.sendEmail({ to: email, name: "Vace JKT", subject: "Tiket " + EVENT + " (" + id + ")",
       body: "Tiket kamu untuk " + EVENT + ". ID pesanan: " + id, htmlBody: html, inlineImages: gambar });
-    s.getRange(n, 9).setValue("TERKIRIM");
-    s.getRange(n, 11, 1, 2).setValues([["", oleh]]);
+    s.getRange(n, kStatus).setValue("TERKIRIM");
+    s.getRange(n, kCatatan, 1, 2).setValues([["", oleh]]);
   } catch (err) {
-    s.getRange(n, 11).setValue("GAGAL: " + err.message + " (ubah ke MENUNGGU lalu APPROVE lagi)");
+    s.getRange(n, kCatatan).setValue("GAGAL: " + err.message + " (ubah ke MENUNGGU lalu APPROVE lagi)");
   }
 }
 
@@ -254,7 +343,8 @@ function checkIn(token, pin) {
     const [status, denda] = s.getRange(n, 7, 1, 2).getValues()[0];
     log_("Check in", rows[i][1] + " " + status);
     return "✅ " + rows[i][2] + " (" + rows[i][3] + ")" +
-      (status === "TELAT" ? ", TELAT: denda Rp " + Number(denda).toLocaleString("id-ID") : "");
+      (status === "TELAT" ? ", TELAT: denda Rp " + Number(denda).toLocaleString("id-ID") : "") +
+      (status === "FDC" ? ", 🔴 LEWAT 00.00: WAJIB FDC" + (Number(denda) > 0 ? " Rp " + Number(denda).toLocaleString("id-ID") : "") : "");
   } finally {
     lock.releaseLock();
   }
