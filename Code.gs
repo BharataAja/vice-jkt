@@ -293,6 +293,20 @@ function prosesPesanan_(s, n, oleh, guest) {
   const kStatus = guest ? 8 : 9, kCatatan = guest ? 9 : 11;
   if (!id) return;
   log_("Status " + status, id + " oleh " + oleh);
+  if (guest && status === "DITOLAK") { // kabari pendaftar yang ditolak (sekali saja)
+    if (String(v[8]).indexOf("Penolakan terkirim") >= 0) return;
+    try {
+      if (MailApp.getRemainingDailyQuota() < 1) throw new Error("Kuota email harian habis");
+      MailApp.sendEmail({ to: email, name: "Vace JKT", subject: "Guestlist " + EVENT + ": belum disetujui",
+        htmlBody: "<p>Halo " + esc_(nama) + ", terima kasih sudah mendaftar guestlist " + esc_(EVENT) +
+          ".</p><p>Mohon maaf, pendaftaranmu <b>belum bisa kami setujui</b> kali ini (misalnya screenshot belum sesuai ketentuan). " +
+          "Kamu boleh mendaftar ulang lewat link guestlist dari PR-mu dengan data dan screenshot yang benar, selama kuota masih ada.</p>" });
+      s.getRange(n, kCatatan).setValue((v[8] ? v[8] + " " : "") + "[Penolakan terkirim]");
+    } catch (err) {
+      s.getRange(n, kCatatan).setValue("GAGAL kirim email penolakan: " + err.message);
+    }
+    return;
+  }
   if (status !== "APPROVE") return;
   try {
     if (MailApp.getRemainingDailyQuota() < 1) throw new Error("Kuota email harian habis");

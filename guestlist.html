@@ -37,7 +37,8 @@
       <p class="warn">Link ini privat, jangan dibagikan. Pendaftaran di luar nama kamu bisa dibatalkan.</p>
       <form id="f" autocomplete="on">
         <label>Nama lengkap<input id="nama" required maxlength="80" autocomplete="name" /></label>
-        <label>Email<input id="email" type="email" required maxlength="100" autocomplete="email" /></label>
+        <label>Email aktif<input id="email" type="email" required maxlength="100" autocomplete="email" />
+          <small style="color:#a7a4b8;font-weight:400">Dipakai untuk konfirmasi approval. Hasilnya (disetujui atau tidak) dikirim ke email ini.</small></label>
         <label>Username Instagram<input id="ig" required maxlength="31" placeholder="@username" autocapitalize="none" /></label>
         <label>Source (nama PR yang kasih guestlist)<input id="sumber" required maxlength="30" placeholder="contoh: ND" /></label>
         <label>Screenshot profil <a href="https://www.instagram.com/vacejkt/" target="_blank" rel="noopener" style="color:#c4b5fd">@vacejkt</a> yang sudah kamu follow (tombol "Following" kelihatan)
@@ -54,10 +55,16 @@
 
         <label>Screenshot Instagram Story kamu yang memuat invitation dengan namamu
           <input id="story" type="file" required accept="image/*" /></label>
-        <p class="sub" style="font-size:14px">Panitia mengecek kedua screenshot sebelum QR dikirim ke emailmu. Screenshot palsu atau milik orang lain membuat pendaftaran dibatalkan.</p>
+        <p class="warn" style="font-weight:500">Mengisi form <b>tidak menjamin</b> kamu disetujui. Panitia mengecek tiap pendaftaran satu per satu, dan screenshot yang asal atau milik orang lain akan ditolak.</p>
         <p id="info" role="status" aria-live="polite"></p>
         <button id="kirim" type="submit">Kirim pendaftaran</button>
       </form>
+      <div id="done" hidden>
+        <h2 style="margin:0 0 8px">Pendaftaran terkirim</h2>
+        <p>ID kamu: <b id="doneid"></b></p>
+        <p class="warn">Belum ada jaminan kamu disetujui. Panitia akan mengecek pendaftaranmu, lalu memberi tahu hasilnya (disetujui atau tidak) lewat email yang kamu isi. Kalau disetujui, QR masuk ikut dikirim di email itu.</p>
+        <p>Cek juga folder Spam, dan jangan daftar ulang selagi menunggu.</p>
+      </div>
       <div class="rules">
         <b>Aturan masuk</b><br />
         Sampai 22.30: gratis<br />
@@ -122,7 +129,10 @@
           .then(function (r) {
             if (!r.ok) { info.textContent = r.error; btn.disabled = false; return; }
             f.reset();
-            info.textContent = "Terkirim! ID kamu " + r.id + ". Kalau disetujui, QR dikirim ke email.";
+            f.hidden = true;
+            document.getElementById("doneid").textContent = r.id;
+            document.getElementById("done").hidden = false;
+            window.scrollTo(0, 0);
           })
           .catch(function (err) { info.textContent = err.message && /gambar/.test(err.message) ? err.message : "Gagal mengirim, coba lagi."; btn.disabled = false; });
       });
