@@ -34,25 +34,26 @@
     <main>
       <h1>GUESTLIST</h1>
       <p>Sharp Night, 6 Februari 2027, Fyne Jakarta</p>
-      <img src="invitation-preview.webp" alt="Invitation Sharp Night" width="540" height="960"
-        style="width:100%;height:auto;border-radius:16px;margin:4px 0 10px" />
-      <a href="invitation.png" download="invitation-sharp-night.png"
-        style="display:block;text-align:center;padding:13px;border-radius:999px;border:1px solid #8b5cf6;color:#c4b5fd;font-weight:700;text-decoration:none;margin-bottom:14px">Download invitation</a>
-      <p><b>Cara daftar:</b><br />
-        1. Download invitation di atas.<br />
-        2. Posting ke Instagram Story, ganti tulisan "nama kamu" dengan namamu, dan tag <b>@vacejkt</b>.<br />
-        3. Follow @vacejkt.<br />
-        4. Isi form di bawah dan upload screenshotnya.</p>
       <p class="warn">Link ini privat, jangan dibagikan. Pendaftaran di luar nama kamu bisa dibatalkan.</p>
       <form id="f" autocomplete="on">
         <label>Nama lengkap<input id="nama" required maxlength="80" autocomplete="name" /></label>
         <label>Email<input id="email" type="email" required maxlength="100" autocomplete="email" /></label>
         <label>Username Instagram<input id="ig" required maxlength="31" placeholder="@username" autocapitalize="none" /></label>
-        <label>Jumlah orang<select id="pax"><option value="1">1 orang</option><option value="2">2 orang (kamu + 1 teman)</option></select></label>
+        <label>Source (nama PR yang kasih guestlist)<input id="sumber" required maxlength="30" placeholder="contoh: ND" /></label>
         <label>Screenshot profil <a href="https://www.instagram.com/vacejkt/" target="_blank" rel="noopener" style="color:#c4b5fd">@vacejkt</a> yang sudah kamu follow (tombol "Following" kelihatan)
-          <input id="follow" type="file" required accept="image/jpeg,image/png,image/webp" /></label>
+          <input id="follow" type="file" required accept="image/*" /></label>
+
+        <img src="invitation-preview.webp" alt="Invitation Sharp Night" width="540" height="960"
+          style="width:100%;height:auto;border-radius:16px;margin:14px 0 10px" />
+        <a href="invitation.png" download="invitation-sharp-night.png"
+          style="display:block;text-align:center;padding:13px;border-radius:999px;border:1px solid #8b5cf6;color:#c4b5fd;font-weight:700;text-decoration:none;margin-bottom:14px">Download invitation</a>
+        <p><b>Cara posting:</b><br />
+          1. Download invitation di atas.<br />
+          2. Posting ke Instagram Story, ganti tulisan "nama kamu" dengan namamu, dan tag <b>@vacejkt</b>.<br />
+          3. Screenshot story-nya dan upload di bawah.</p>
+
         <label>Screenshot Instagram Story kamu yang memuat invitation dengan namamu
-          <input id="story" type="file" required accept="image/jpeg,image/png,image/webp" /></label>
+          <input id="story" type="file" required accept="image/*" /></label>
         <p class="sub" style="font-size:14px">Panitia mengecek kedua screenshot sebelum QR dikirim ke emailmu. Screenshot palsu atau milik orang lain membuat pendaftaran dibatalkan.</p>
         <p id="info" role="status" aria-live="polite"></p>
         <button id="kirim" type="submit">Kirim pendaftaran</button>
@@ -66,22 +67,35 @@
     </main>
     <script>
       var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybuF0cQFnfaHz_lyoJYvULsFBRUiNoqkQ19tQNgX-3_HlJJV0gXK5w-50MLSxCo-5V/exec";
-      var sumber = (new URLSearchParams(location.search).get("s") || "").slice(0, 20);
       var f = document.getElementById("f"), info = document.getElementById("info"), btn = document.getElementById("kirim");
-      /* Perkecil screenshot di HP supaya upload cepat */
+      var s0 = (new URLSearchParams(location.search).get("s") || "").slice(0, 30);
+      if (s0) document.getElementById("sumber").value = s0;
+
+      /* Gambar apa pun (PNG, HEIC, dll.) diubah jadi JPEG kecil sebelum dikirim */
       function kecil(file) {
         return new Promise(function (ok, gagal) {
-          if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return gagal();
-          var url = URL.createObjectURL(file), img = new Image();
-          img.onerror = gagal;
-          img.onload = function () {
-            var k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement("canvas");
-            c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-            URL.revokeObjectURL(url);
-            ok(c.toDataURL("image/jpeg", 0.8).split(",")[1]);
+          var fr = new FileReader();
+          fr.onerror = gagal;
+          fr.onload = function () {
+            var img = new Image();
+            img.onerror = gagal;
+            img.onload = function () {
+              var lebar = 1280, q = 0.8, out;
+              for (var i = 0; i < 3; i++) {
+                var k = Math.min(1, lebar / Math.max(img.width, img.height)), c = document.createElement("canvas");
+                c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+                var g = c.getContext("2d");
+                g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+                g.drawImage(img, 0, 0, c.width, c.height);
+                out = c.toDataURL("image/jpeg", q).split(",")[1];
+                if (out.length < 1.5e6) break;
+                lebar -= 300; q -= 0.15;
+              }
+              ok(out);
+            };
+            img.src = fr.result;
           };
-          img.src = url;
+          fr.readAsDataURL(file);
         });
       }
       f.addEventListener("submit", function (e) {
@@ -89,7 +103,7 @@
         btn.disabled = true;
         info.textContent = "Mengirim...";
         Promise.all([kecil(document.getElementById("follow").files[0]), kecil(document.getElementById("story").files[0])])
-          .catch(function () { throw new Error("Screenshot harus JPG, PNG, atau WEBP"); })
+          .catch(function () { throw new Error("Salah satu file tidak bisa dibaca sebagai gambar. Coba screenshot ulang."); })
           .then(function (g) {
             return fetch(SCRIPT_URL, {
               method: "POST",
@@ -98,8 +112,7 @@
                 nama: document.getElementById("nama").value,
                 email: document.getElementById("email").value,
                 ig: document.getElementById("ig").value,
-                pax: +document.getElementById("pax").value,
-                sumber: sumber,
+                sumber: document.getElementById("sumber").value,
                 follow: g[0],
                 story: g[1],
               }),
@@ -111,7 +124,7 @@
             f.reset();
             info.textContent = "Terkirim! ID kamu " + r.id + ". Kalau disetujui, QR dikirim ke email.";
           })
-          .catch(function (err) { info.textContent = err.message && /Screenshot/.test(err.message) ? err.message : "Gagal mengirim, coba lagi."; btn.disabled = false; });
+          .catch(function (err) { info.textContent = err.message && /gambar/.test(err.message) ? err.message : "Gagal mengirim, coba lagi."; btn.disabled = false; });
       });
     </script>
   </body>

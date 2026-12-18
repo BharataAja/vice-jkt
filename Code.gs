@@ -52,6 +52,7 @@ function setup() {
     atur.getRange("A4:D4").setValues([["Guestlist", 0, 100, new Date("2027-02-06T22:30:00+07:00")]]);
     atur.getRange("D4").setNumberFormat("dd/MM/yyyy HH:mm");
   }
+  if (!atur.getRange("A5").getValue()) atur.getRange("A5:D5").setValues([["VIP", 250000, 100, ""]]); // tanpa batas masuk
   if (!atur.getRange("F3").getValue()) {
     atur.getRange("F3:G5").setValues([
       ["Batas FDC guestlist", new Date("2027-02-07T00:00:00+07:00")],
@@ -85,6 +86,9 @@ function setup() {
     const rumus = [];
     for (let n = 2; n <= nTiket; n++) rumus.push([rumusStatus_(n), rumusDenda_(n)]);
     tiket.getRange(2, 7, nTiket - 1, 2).setFormulas(rumus);
+    const batas = [];
+    for (let n = 2; n <= nTiket; n++) batas.push([rumusBatas_(n)]);
+    tiket.getRange(2, 5, nTiket - 1, 1).setFormulas(batas);
   }
   const rentang = tiket.getRange("A2:I2000");
   const warna = (rumus, bg) => SpreadsheetApp.newConditionalFormatRule()
@@ -98,7 +102,7 @@ function setup() {
   const dash = sheet_("Dashboard");
   dash.clear();
   dash.appendRow(["Jenis","Kuota","Terjual","Menunggu","Sisa","Omzet tiket","Sudah masuk","Telat","Denda","Denda lunas"]);
-  [2, 3, 4].forEach((n) => {
+  [2, 3, 4, 5].forEach((n) => {
     const gl = n === 4, G = (st) => "SUMIFS(Guestlist!F:F,Guestlist!H:H,\"" + st + "\")";
     const a = "$A" + n;
     dash.appendRow([
@@ -115,6 +119,7 @@ function setup() {
       "=SUMIFS(Tiket!H:H,Tiket!D:D," + a + ",Tiket!I:I,TRUE)",
     ]);
   });
+  dash.getRange("L1").setFormula('=QUERY(Guestlist!F2:H,"select Col2, count(Col1) where Col3<>\'DITOLAK\' and Col2<>\'\' group by Col2 order by count(Col1) desc label Col2 \'PR / Source\', count(Col1) \'Guestlist\'",0)');
   [pesanan, guest, tiket, dash, atur].forEach((s) => {
     s.setFrozenRows(1);
     s.getRange(1, 1, 1, s.getLastColumn()).setFontWeight("bold");
@@ -125,8 +130,13 @@ function setup() {
   ScriptApp.newTrigger("saatDiedit").forSpreadsheet(ss_()).onEdit().create();
 }
 
+function rumusBatas_(n) {
+  const v = 'VLOOKUP(D' + n + ',Pengaturan!$A$2:$D$10,4,FALSE)';
+  return '=IFERROR(IF(' + v + '="","",' + v + '),"")';
+}
+// Tanpa batas masuk (VIP): selalu TEPAT
 function rumusStatus_(n) {
-  return '=IF(F' + n + '="","BELUM MASUK",IF(AND(D' + n + '="Guestlist",F' + n + '>Pengaturan!$G$3),"FDC",IF(F' + n + '>E' + n + ',"TELAT","TEPAT")))';
+  return '=IF(F' + n + '="","BELUM MASUK",IF(E' + n + '="","TEPAT",IF(AND(D' + n + '="Guestlist",F' + n + '>Pengaturan!$G$3),"FDC",IF(F' + n + '>E' + n + ',"TELAT","TEPAT"))))';
 }
 function rumusDenda_(n) {
   return '=IF(G' + n + '="TELAT",Pengaturan!$G$1,IF(G' + n + '="FDC",Pengaturan!$G$4,0))';
@@ -134,7 +144,7 @@ function rumusDenda_(n) {
 function tambahTiket_(token, id, nama, jenis, masuk) {
   const s = sheet_("Tiket", H_TIKET), n = s.getLastRow() + 1;
   s.appendRow([token, id, aman_(String(nama)), jenis,
-    "=IFERROR(VLOOKUP(D" + n + ",Pengaturan!$A$2:$D$10,4,FALSE),\"\")",
+    rumusBatas_(n),
     masuk || "",
     rumusStatus_(n), rumusDenda_(n),
   ]);
@@ -157,16 +167,16 @@ function doPost(e) {
     if (!e || e.postData.contents.length > 6e6) tolak_("Data terlalu besar");
     const d = JSON.parse(e.postData.contents);
     if (d.tipe === "guestlist") return guestlist_(d, e.postData.contents.length);
-    const q = Number(d.jumlah), kode = Number(d.kode);
+    const q = Number(d.jumlah);
     const nama = String(d.nama || "").replace(/[\x00-\x1f]/g, " ").trim().slice(0, 80);
     const email = String(d.email || "").trim().toLowerCase();
     if (!nama || email.length > 100 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(email) ||
         !Number.isInteger(q) || q < 1 || q > 10 ||
-        !Number.isInteger(kode) || kode < 1 || kode > 999 || typeof d.bukti !== "string")
+        typeof d.bukti !== "string")
       tolak_("Data tidak valid");
     const bytes = Utilities.base64Decode(d.bukti);
     const tipe = tipeGambar_(bytes);
-    if (!tipe || bytes.length > 4e6) tolak_("Bukti harus JPG, PNG, atau WEBP maksimal 4 MB");
+    if (!tipe || bytes.length > 4e6) tolak_(tipe ? "Bukti terlalu besar, coba screenshot ulang" : "Bukti tidak terbaca sebagai gambar");
     const sidik = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, bytes));
 
     lock.waitLock(20000);
@@ -188,7 +198,7 @@ function doPost(e) {
     const id = "VC-" + Utilities.getUuid().slice(0, 8).toUpperCase();
     const file = DriveApp.createFile(Utilities.newBlob(bytes, tipe, id));
     sheet_("Pesanan", H_PESANAN).appendRow([new Date(), id, aman_(nama), aman_(email), j.nama, q,
-      j.harga * q + kode, file.getUrl(), "MENUNGGU", sidik, "", ""]);
+      j.harga * q, file.getUrl(), "MENUNGGU", sidik, "", ""]);
     return json_({ ok: true, id: id });
   } catch (err) {
     if (!err.publik) console.error(err);
@@ -201,17 +211,18 @@ function doPost(e) {
 function guestlist_(d, ukuran) {
   const lock = LockService.getScriptLock();
   try {
-    if (ukuran > 3e6) tolak_("Data terlalu besar");
+    if (ukuran > 6e6) tolak_("Data terlalu besar");
     const nama = String(d.nama || "").replace(/[\x00-\x1f]/g, " ").trim().slice(0, 80);
     const email = String(d.email || "").trim().toLowerCase();
     const ig = String(d.ig || "").trim().toLowerCase().replace(/^@/, "");
-    const pax = Number(d.pax), sumber = String(d.sumber || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+    const pax = 1, sumber = String(d.sumber || "").replace(/[^A-Za-z0-9 ._-]/g, "").trim().slice(0, 30).toUpperCase();
+    if (!sumber) tolak_("Isi nama PR yang memberi guestlist");
     if (!nama || email.length > 100 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(email) ||
-        !/^[a-z0-9._]{1,30}$/.test(ig) || ![1, 2].includes(pax) ||
-        typeof d.follow !== "string" || typeof d.story !== "string") tolak_("Data tidak valid");
+        !/^[a-z0-9._]{1,30}$/.test(ig) || typeof d.follow !== "string" || typeof d.story !== "string") tolak_("Data tidak valid");
     const bukti = [d.follow, d.story].map((b64) => {
       const b = Utilities.base64Decode(b64);
-      if (!tipeGambar_(b) || b.length > 1.5e6) tolak_("Screenshot harus JPG, PNG, atau WEBP");
+      if (!tipeGambar_(b)) tolak_("Screenshot tidak terbaca sebagai gambar, coba screenshot ulang");
+      if (b.length > 2.5e6) tolak_("Screenshot terlalu besar, coba screenshot ulang");
       return { b: b, tipe: tipeGambar_(b),
         h: Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, b)) };
     });

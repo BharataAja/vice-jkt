@@ -1162,18 +1162,25 @@
       <!-- Pilihan tiket -->
       <ul class="rows">
         <li>
-          <div>Early Bird<small>Masuk maks. 22:15 WIB</small></div>
+          <div>Early Bird<small>Harga paling hemat. Masuk maks. 22:15 WIB</small></div>
           <b>Rp 75.000</b>
         </li>
         <li>
-          <div>Presale 1<small>Masuk maks. 23:15 WIB</small></div>
+          <div>Presale 1<small>Waktu masuk lebih longgar, maks. 23:15 WIB</small></div>
           <b>Rp 150.000</b>
+        </li>
+        <li>
+          <div>VIP<small>Bebas masuk jam berapa saja, tanpa denda keterlambatan</small></div>
+          <b>Rp 250.000</b>
         </li>
         <li>
           <div>FDC<small>Bayar di tempat</small></div>
           <b>Di pintu</b>
         </li>
       </ul>
+      <a class="btn" style="display:block;text-align:center;margin:14px 0"
+        href="https://wa.me/6287786905013?text=Halo%20Vace%20JKT%2C%20saya%20mau%20open%20table%20di%20Sharp%20Night%20(6%20Februari%202027%2C%20Fyne%20Jakarta).%20Nama%3A%20%0AJumlah%20orang%3A%20"
+        target="_blank" rel="noopener">Open Table via WhatsApp</a>
 
       <!-- Lineup -->
       <h3>DJ</h3>
@@ -1211,6 +1218,7 @@
             >Jenis tiket<select id="tier">
               <option value="75000|Early Bird">Early Bird: Rp 75.000</option>
               <option value="150000|Presale 1">Presale 1: Rp 150.000</option>
+              <option value="250000|VIP">VIP: Rp 250.000</option>
             </select></label
           >
           <label
@@ -1235,7 +1243,7 @@
               style="width: 100%; max-width: 260px; border-radius: 16px"
             />
             <label
-              >Bukti bayar<input id="bukti" type="file" accept="image/jpeg,image/png,image/webp"
+              >Bukti bayar<input id="bukti" type="file" accept="image/*"
             /></label>
           </div>
           <p id="status" role="status"></p>
@@ -1331,15 +1339,10 @@
       function rp(n) {
         return "Rp " + n.toLocaleString("id-ID");
       }
-      /* Kode unik 3 digit supaya transfer gampang dicocokkan dengan mutasi */
-      var KODE = 0;
-      try { KODE = +sessionStorage.getItem("kode") || 0; } catch (e) {}
-      if (!KODE) KODE = 1 + Math.floor(Math.random() * 999);
-      try { sessionStorage.setItem("kode", KODE); } catch (e) {}
       function calc() {
         var p = +tier.value.split("|")[0],
           q = Math.max(1, Math.min(10, +qty.value || 1));
-        total.textContent = "Total: " + rp(p * q + KODE) + " (termasuk kode unik)";
+        total.textContent = "Total: " + rp(p * q);
       }
       tier.onchange = qty.oninput = calc;
       calc();
@@ -1697,16 +1700,46 @@
           "bukti",
         ).required = true;
         tombol.textContent = "Kirim pesanan";
+        /* Ubah gambar apa pun (PNG, HEIC, dll.) jadi JPEG yang lebih kecil */
+        var kecilGambar = function (file) {
+          return new Promise(function (ok, gagal) {
+            var fr = new FileReader();
+            fr.onerror = gagal;
+            fr.onload = function () {
+              var img = new Image();
+              img.onerror = gagal;
+              img.onload = function () {
+                var lebar = 1600, q = 0.85, out;
+                for (var i = 0; i < 3; i++) {
+                  var k = Math.min(1, lebar / Math.max(img.width, img.height)),
+                    c = document.createElement("canvas");
+                  c.width = Math.round(img.width * k);
+                  c.height = Math.round(img.height * k);
+                  var g = c.getContext("2d");
+                  g.fillStyle = "#fff";
+                  g.fillRect(0, 0, c.width, c.height);
+                  g.drawImage(img, 0, 0, c.width, c.height);
+                  out = c.toDataURL("image/jpeg", q).split(",")[1];
+                  if (out.length < 2.5e6) break;
+                  lebar -= 400; q -= 0.15;
+                }
+                ok(out);
+              };
+              img.src = fr.result;
+            };
+            fr.readAsDataURL(file);
+          });
+        };
         form.onsubmit = function (e) {
           e.preventDefault();
           var file = document.getElementById("bukti").files[0];
-          if (file.size > 4e6) {
-            info.textContent = "Ukuran bukti maksimal 4 MB.";
+          if (file.size > 3e7) {
+            info.textContent = "Ukuran file terlalu besar.";
             return;
           }
           tombol.disabled = true;
           info.textContent = "Mengirim...";
-          var reader = new FileReader();
+          var reader = {};
           reader.onload = function () {
             fetch(SCRIPT_URL, {
               method: "POST",
@@ -1715,7 +1748,6 @@
                 email: document.getElementById("email").value,
                 jenis: document.getElementById("tier").value.split("|")[1],
                 jumlah: +document.getElementById("qty").value,
-                kode: KODE,
                 tipe: file.type,
                 bukti: reader.result.split(",")[1],
               }),
@@ -1739,7 +1771,12 @@
                 tombol.disabled = false;
               });
           };
-          reader.readAsDataURL(file);
+          kecilGambar(file)
+            .then(function (b64) { reader.result = "x," + b64; reader.onload(); })
+            .catch(function () {
+              info.textContent = "File tidak bisa dibaca sebagai gambar.";
+              tombol.disabled = false;
+            });
         };
       }
     </script>
