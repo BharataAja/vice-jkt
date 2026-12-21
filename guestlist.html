@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -115,26 +115,29 @@
         padding-top: 12px;
         margin-top: 16px;
       }
+          .modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.78)}
+      .modal[hidden]{display:none}
+      .modal .box{width:100%;max-width:420px;max-height:90vh;overflow:auto;padding:24px 20px;border-radius:24px;border:1px solid rgba(255,255,255,.2);background:#14121c;color:var(--ink)}
+      .modal .home{display:block;margin-top:14px;padding:14px;border-radius:999px;background:var(--glow);color:#fff;font-weight:700;text-align:center;text-decoration:none}
     </style>
   </head>
   <body>
     <main>
       <h1>GUESTLIST</h1>
-      <p>Sharp Night, 6 Februari 2027, Fyne Jakarta</p>
+      <p>Sharp Night, February 6, 2027, Fyne Jakarta</p>
       <p class="warn">
-        Link ini privat, jangan dibagikan. Pendaftaran di luar nama kamu bisa
-        dibatalkan.
+        This link is private, don't share it. Registrations that aren't under your own name can get cancelled.
       </p>
       <form id="f" autocomplete="on">
         <label
-          >Nama lengkap<input
+          >Full name<input
             id="nama"
             required
             maxlength="80"
             autocomplete="name"
         /></label>
         <label
-          >Email aktif<input
+          >Active email<input
             id="email"
             type="email"
             required
@@ -142,12 +145,11 @@
             autocomplete="email"
           />
           <small style="color: #a7a4b8; font-weight: 400"
-            >Dipakai untuk konfirmasi approval. Hasilnya (disetujui atau tidak)
-            dikirim ke email ini.</small
+            >Used to confirm your approval. We will email you the result (approved or not) here.</small
           ></label
         >
         <label
-          >Username Instagram<input
+          >Instagram username<input
             id="ig"
             required
             maxlength="31"
@@ -155,14 +157,14 @@
             autocapitalize="none"
         /></label>
         <label
-          >Source (nama PR yang kasih guestlist)<input
+          >Source (the PR who gave you the guestlist)<input
             id="sumber"
             required
             maxlength="30"
-            placeholder="contoh: ND"
+            placeholder="e.g. ND"
         /></label>
         <label
-          >Screenshot profil
+          >Screenshot of the
           <a
             href="https://www.instagram.com/vacejkt/"
             target="_blank"
@@ -170,7 +172,7 @@
             style="color: #c4b5fd"
             >@vacejkt</a
           >
-          yang sudah kamu follow (tombol "Following" kelihatan)
+          profile you followed (the "Following" button must be visible)
           <input id="follow" type="file" required accept="image/*"
         /></label>
 
@@ -203,45 +205,46 @@
           >Download invitation</a
         >
         <p>
-          <b>Cara posting:</b><br />
-          1. Download invitation di atas.<br />
-          2. Posting ke Instagram Story, ganti tulisan "nama kamu" dengan
-          namamu, dan tag <b>@vacejkt</b>.<br />
-          3. Screenshot story-nya dan upload di bawah.
+          <b>How to post:</b><br />
+          1. Download the invitation above.<br />
+          2. Post it to your Instagram Story, swap the "nama kamu" text with your name, and tag <b>@vacejkt</b>.<br />
+          3. Screenshot your story and upload it below.
         </p>
 
         <label
-          >Screenshot Instagram Story kamu yang memuat invitation dengan namamu
+          >Screenshot of your Instagram Story with the invitation and your name on it
           <input id="story" type="file" required accept="image/*"
         /></label>
         <p class="warn" style="font-weight: 500">
-          Mengisi form <b>tidak menjamin</b> kamu disetujui. Panitia mengecek
-          tiap pendaftaran satu per satu, dan screenshot yang asal atau milik
-          orang lain akan ditolak.
+          Filling out this form <b>doesn't guarantee</b> you'll be approved. The crew checks every registration one by one, and fake screenshots or ones that belong to someone else get rejected.
         </p>
         <p id="info" role="status" aria-live="polite"></p>
-        <button id="kirim" type="submit">Kirim pendaftaran</button>
+        <button id="kirim" type="submit">Submit registration</button>
       </form>
-      <div id="done" hidden>
-        <h2 style="margin: 0 0 8px">Pendaftaran terkirim</h2>
-        <p>ID kamu: <b id="doneid"></b></p>
-        <p class="warn">
-          Belum ada jaminan kamu disetujui. Panitia akan mengecek pendaftaranmu,
-          lalu memberi tahu hasilnya (disetujui atau tidak) lewat email yang
-          kamu isi. Kalau disetujui, QR masuk ikut dikirim di email itu.
-        </p>
-        <p>Cek juga folder Spam, dan jangan daftar ulang selagi menunggu.</p>
+      <div id="done" class="modal" hidden role="dialog" aria-modal="true">
+        <div class="box">
+          <h2 style="margin: 0 0 8px">You're registered!</h2>
+          <p>Your ID: <b id="doneid"></b></p>
+          <p class="warn">
+            No guarantee you'll get approved. The crew will check your
+            registration, then let you know the result (approved or not) by
+            email. If you're approved, your entry QR gets sent to that same
+            email.
+          </p>
+          <p>Check your Spam folder too, and don't register again while you wait.</p>
+          <a class="home" href="/">Back to Home</a>
+        </div>
       </div>
       <div class="rules">
-        <b>Aturan masuk</b><br />
-        Sampai 22.30: gratis<br />
-        22.30 sampai 00.00: denda keterlambatan Rp100.000<br />
-        Lewat 00.00: wajib FDC
+        <b>Entry rules</b><br />
+        Until 10:30 PM: free<br />
+        10:30 PM to 12:00 AM: late fee Rp100,000<br />
+        After 12:00 AM: FDC required
       </div>
     </main>
     <script>
       var SCRIPT_URL =
-        "https://script.google.com/macros/s/AKfycbxqJc65cGxBVlyJGFAtH0sVioeu8opdW9iZc9IwVB0yL6QoALBePPiDrtRuesReuzl6/exec";
+        "https://script.google.com/macros/s/AKfycbzDtulCDqb0FHM4aiPQuQXgbshEpHhF90WbOAuEwacUOs1maUMkU06FDVA7pywtsGbU/exec";
       var f = document.getElementById("f"),
         info = document.getElementById("info"),
         btn = document.getElementById("kirim");
@@ -287,14 +290,14 @@
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         btn.disabled = true;
-        info.textContent = "Mengirim...";
+        info.textContent = "Sending...";
         Promise.all([
           kecil(document.getElementById("follow").files[0]),
           kecil(document.getElementById("story").files[0]),
         ])
           .catch(function () {
             throw new Error(
-              "Salah satu file tidak bisa dibaca sebagai gambar. Coba screenshot ulang.",
+              "One of the files can't be read as an image. Try screenshotting again.",
             );
           })
           .then(function (g) {
@@ -321,16 +324,14 @@
               return;
             }
             f.reset();
-            f.hidden = true;
             document.getElementById("doneid").textContent = r.id;
             document.getElementById("done").hidden = false;
-            window.scrollTo(0, 0);
           })
           .catch(function (err) {
             info.textContent =
-              err.message && /gambar/.test(err.message)
+              err.message && /image/.test(err.message)
                 ? err.message
-                : "Gagal mengirim, coba lagi.";
+                : "Couldn't send it, try again.";
             btn.disabled = false;
           });
       });
