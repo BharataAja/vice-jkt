@@ -1048,7 +1048,7 @@
           >
             <img
               data-poster="sharp"
-              alt="Back To Class poster, January 16, 2027 at Zeek Jakarta"
+              alt="First Night poster, January 1, 2027 at Zeek Jakarta"
             />
           </button>
           <div>
@@ -1058,7 +1058,7 @@
               <div><b id="m">00</b><small>mins</small></div>
               <div><b id="s">00</b><small>secs</small></div>
             </div>
-            <p class="sub">Formal attire. Tickets start at Rp 75,000.</p>
+            <p class="sub">Formal attire. Tickets start at Rp 100,000.</p>
             <div class="cta">
               <button class="btn solid" id="rsvp">RSVP now</button
               ><button class="btn" id="more">See details</button>
@@ -1156,9 +1156,9 @@
     <!-- ========== POPUP DETAIL EVENT TERDEKAT ========== -->
     <dialog id="dUp">
       <button class="btn x">Close</button>
-      <h2>Back To Class</h2>
+      <h2>First Night</h2>
       <p class="sub">
-        January 16, 2027, Zeek Jakarta.
+        January 1, 2027, Zeek Jakarta.
         <a
           href="https://maps.google.com/?q=Zeek+Jakarta"
           target="_blank"
@@ -1173,7 +1173,7 @@
           <div>
             Early Bird<small>Best price. Last entry 10:15 PM (WIB)</small>
           </div>
-          <b>Rp 75,000</b>
+          <b>Rp 100,000</b>
         </li>
         <li>
           <div>
@@ -1184,18 +1184,14 @@
           <b>Rp 150,000</b>
         </li>
         <li>
-          <div>VIP<small>Walk in anytime, no late fee</small></div>
-          <b>Rp 250,000</b>
-        </li>
-        <li>
-          <div>FDC<small>Pay at the door</small></div>
-          <b>At the door</b>
+          <div>FDC / OTS<small>Pay at the door</small></div>
+          <b>Rp 300,000</b>
         </li>
       </ul>
       <a
         class="btn"
         style="display: block; text-align: center; margin: 14px 0"
-        href="https://wa.me/6281977815061?text=Hey%20Vace%20JKT%2C%20I%20wanna%20open%20a%20table%20at%20Back%20To%20Class%20(January%2016%2C%202027%2C%20Zeek%20Jakarta).%20Name%3A%20%0AHow%20many%20people%3A%20"
+        href="https://wa.me/6281977815061?text=Hey%20Vace%20JKT%2C%20I%20wanna%20open%20a%20table%20at%20First%20Night%20(January%201%2C%202027%2C%20Zeek%20Jakarta).%20Name%3A%20%0AHow%20many%20people%3A%20"
         target="_blank"
         rel="noopener"
         >Open Table via WhatsApp</a
@@ -1231,9 +1227,8 @@
           /></label>
           <label
             >Ticket type<select id="tier">
-              <option value="75000|Early Bird">Early Bird: Rp 75,000</option>
+              <option value="100000|Early Bird">Early Bird: Rp 100,000</option>
               <option value="150000|Presale 1">Presale 1: Rp 150,000</option>
-              <option value="250000|VIP">VIP: Rp 250,000</option>
             </select></label
           >
           <label
@@ -1324,7 +1319,7 @@
       sync();
 
       /* ---------- HITUNG MUNDUR ---------- */
-      var target = new Date("2027-02-06T00:00:00+07:00").getTime();
+      var target = new Date("2027-01-01T00:00:00+07:00").getTime();
       function pad(n) {
         return String(n).padStart(2, "0");
       }
@@ -1370,7 +1365,7 @@
           q +
           " x " +
           parts[1] +
-          " for Back To Class (January 16, 2027). Total " +
+          " for First Night (January 1, 2027). Total " +
           rp(+parts[0] * q) +
           ". Can you send me the payment info?";
         window.open(

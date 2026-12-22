@@ -1,21 +1,20 @@
-const EVENT = "Back to Class, January 16, 2027, Fyne Jakarta";
-const TGL_EVENT = [2027, 0, 16]; // tahun, bulan (0 = Januari), tanggal
+const EVENT = "First Night, January 1, 2027, Zeek Jakarta";
+const TGL_EVENT = [2027, 0, 1]; // tahun, bulan (0 = Januari), tanggal
 const H_PESANAN = ["Waktu","ID","Nama","Email","Jenis","Jumlah","Total","Bukti","Status","Sidik bukti","Catatan","Diproses oleh"];
 const H_GUEST = ["Waktu","ID","Nama","Email","Instagram","Pax","Sumber","Status","Catatan","Diproses oleh","Bukti follow","Bukti story","Sidik bukti"];
 const H_TIKET = ["Token","ID","Nama","Jenis","Waktu masuk","Bayar denda","Denda lunas"];
 
 // ===== PENGATURAN: ubah di sini, lalu Deploy > New version =====
 const DENDA = 100000;           // denda kalau telat
-const FDC_BIAYA = 0;            // nominal FDC guestlist (isi kalau sudah ada)
+const FDC_BIAYA = 300000;       // nominal FDC / OTS
 const MAKS_ORDER_10_MENIT = 30; // batas order masuk per 10 menit (anti-spam)
 const TIKET = [
-  { nama: "Early Bird", harga: 75000, kuota: 100, batas: [22, 15] },   // batas: [jam, menit]
+  { nama: "Early Bird", harga: 100000, kuota: 100, batas: [22, 15] },   // batas: [jam, menit]
   { nama: "Presale 1", harga: 150000, kuota: 100, batas: [23, 15] },
-  { nama: "VIP", harga: 250000, kuota: 100, batas: null },             // null = bebas masuk, tanpa denda
   { nama: "Guestlist", harga: 0, kuota: 100, batas: [22, 30], fdc: [0, 0, 1] }, // fdc: lewat 00.00 (hari berikutnya)
 ];
 // Tanpa deploy ulang, bisa diubah di Project Settings > Script properties:
-// KUOTA_EARLY_BIRD, KUOTA_PRESALE_1, KUOTA_VIP, KUOTA_GUESTLIST, GUESTLIST_BUKA (YA atau TIDAK)
+// KUOTA_EARLY_BIRD, KUOTA_PRESALE_1, KUOTA_GUESTLIST, GUESTLIST_BUKA (YA atau TIDAK)
 
 const props_ = () => PropertiesService.getScriptProperties();
 const ss_ = () => SpreadsheetApp.getActive();
